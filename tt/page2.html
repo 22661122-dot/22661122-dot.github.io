@@ -45,7 +45,11 @@
 <section>
   <div class="tk-menu-heading">
     <h2>메인메뉴</h2>
-    <a class="page-arrow page-arrow--menu" href="page3.html" aria-label="전체 타코야끼 메뉴 보기">→</a>
+    <a class="page-arrow page-arrow--menu" href="page3.html" aria-label="전체 타코야끼 메뉴 보기">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+      </svg>
+    </a>
   </div>
   <div class="menu">
     <div class="item"><div class="pic"><img src="img/image.png" alt="오리지널"></div><b>오리지널 타코야끼</b><span>6알 4,000원</span></div>
@@ -60,8 +64,8 @@
 <section class="events">
   <h2>이벤트</h2>
   <div class="ev">
-    <div class="card"><h3>포춘쿠키 깨고<br>랜덤 할인!</h3><p>최대 3,000원<br>즉시 할인 쿠폰</p><img class="cookie" src="img/pp.png" alt="포춘쿠키"></div>
-    <div class="card"><h3>타코앱 방문포장<br><em>3,000원 할인</em></h3><p>갓 구운 타코야끼,<br>앱 주문 시 할인!</p><img class="handbox" src="img/box.png" alt="포장 박스를 든 손"></div>
+    <div class="card event-card" tabindex="0" role="button" aria-label="포춘쿠키 이벤트 확인"><h3>포춘쿠키 깨고<br>랜덤 할인!</h3><p>최대 3,000원<br>즉시 할인 쿠폰</p><img class="cookie" src="img/pp.png" alt="포춘쿠키"></div>
+    <div class="card event-card" tabindex="0" role="button" aria-label="방문포장 할인 이벤트 확인"><h3>타코앱 방문포장<br><em>3,000원 할인</em></h3><p>갓 구운 타코야끼,<br>앱 주문 시 할인!</p><img class="handbox" src="img/box.png" alt="포장 박스를 든 손"></div>
   </div>
 </section>
 
@@ -89,7 +93,5 @@
     <p class="tk-clock-message tk-clock-message--right">배고프다...</p>
   </div>
 </div>
-
-
 </body>
 </html>

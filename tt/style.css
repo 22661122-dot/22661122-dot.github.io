@@ -90,14 +90,20 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   justify-content: center;
 }
 
+/* ================= 인덱스 GNB 로고 시작 ================= */
 .logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: "Arial Black", Impact, "Apple SD Gothic Neo", sans-serif;
   font-size: 26px;
   font-weight: 950;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
   white-space: nowrap;
 }
 
 .logo span { color: var(--accent-orange); }
+/* ================= 인덱스 GNB 로고 끝 ================= */
 
 .nav-toggle {
   position: absolute;
@@ -246,6 +252,7 @@ h2 { margin: 0 0 28px; font-size: 24px; }
 .site-header--floating .header-inner { height: 68px; padding: 0 28px; }
 .site-header--floating .hamburger { right: 24px; }
 
+/* ================= 페이지 화살표 시작 ================= */
 .page-arrow {
   display: flex;
   align-items: center;
@@ -258,10 +265,13 @@ h2 { margin: 0 0 28px; font-size: 24px; }
 
 .page-arrow:hover { color: var(--orange-logo); transform: translateX(6px); }
 .page-arrow:focus-visible { outline: 2px solid var(--orange-logo); outline-offset: 4px; }
-.page-arrow--hero { width: 54px; height: 54px; font-size: 34px; }
-.page-arrow--menu { width: 64px; height: 64px; font-size: 64px; }
+.page-arrow--hero { width: 162px; height: 162px; }
+.page-arrow--menu { width: 162px; height: 162px; margin-top: -14px; }
+.page-arrow svg { width: 102px; height: 102px; }
+/* ================= 페이지 화살표 끝 ================= */
 
 /* ================= 3. INDEX.HTML — MAIN HERO ================= */
+/* ================= 메인 화면 시작 ================= */
 .hero-poster {
   position: relative;
   width: 100%;
@@ -276,26 +286,53 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   overflow: hidden;
   border-bottom: 1px solid rgba(22, 22, 22, 0.08);
 }
+/* ================= 메인 화면 끝 ================= */
 
+/* ================= 타코야끼 캔버스 시작 ================= */
 .hero-tako-rain {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  cursor: grab;
-  touch-action: pan-y;
+  pointer-events: none;
 }
 
-.hero-tako-rain.is-dragging { cursor: grabbing; }
-.hero-tako-rain:focus-visible { outline: 3px solid var(--accent-orange); outline-offset: -5px; }
+.hero-tako-rain img {
+  position: absolute;
+  width: clamp(140px, 16vw, 300px);
+  height: clamp(140px, 16vw, 300px);
+  object-fit: contain;
+  filter: drop-shadow(0 10px 10px rgba(23, 23, 21, 0.12));
+  animation: heroTakoyakiFloat 5s ease-in-out infinite alternate;
+}
 
+.hero-tako-rain img:nth-child(1) { left: 4%; top: 18%; }
+.hero-tako-rain img:nth-child(2) { left: 20%; top: 28%; animation-delay: -1s; }
+.hero-tako-rain img:nth-child(3) { left: 36%; top: 12%; animation-delay: -2s; }
+.hero-tako-rain img:nth-child(4) { right: 32%; top: 24%; animation-delay: -3s; }
+.hero-tako-rain img:nth-child(5) { right: 17%; top: 10%; animation-delay: -4s; }
+.hero-tako-rain img:nth-child(6) { right: 3%; top: 32%; animation-delay: -1.5s; }
+.hero-tako-rain img:nth-child(7) { left: 8%; bottom: 8%; animation-delay: -2.5s; }
+.hero-tako-rain img:nth-child(8) { left: 24%; bottom: 2%; animation-delay: -4.5s; }
+.hero-tako-rain img:nth-child(9) { left: 42%; bottom: 8%; animation-delay: -0.5s; }
+.hero-tako-rain img:nth-child(10) { right: 38%; bottom: 3%; animation-delay: -3.5s; }
+.hero-tako-rain img:nth-child(11) { right: 20%; bottom: 10%; animation-delay: -2.2s; }
+.hero-tako-rain img:nth-child(12) { right: 4%; bottom: 4%; animation-delay: -1.2s; }
+
+@keyframes heroTakoyakiFloat {
+  from { transform: translateY(-8px) rotate(-4deg); }
+  to { transform: translateY(12px) rotate(5deg); }
+}
+/* ================= 타코야끼 캔버스 끝 ================= */
+
+/* ================= 메인 가운데 로고 시작 ================= */
 .hero-logo {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   font-size: clamp(56px, 10vw, 128px);
   font-weight: 900;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.03em;
   line-height: 1;
   paint-order: stroke fill;
   pointer-events: none;
@@ -305,14 +342,17 @@ h2 { margin: 0 0 28px; font-size: 24px; }
 }
 
 .hero-logo span { color: var(--accent-orange); }
+/* ================= 메인 가운데 로고 끝 ================= */
 
+/* ================= 메인 화살표 시작 ================= */
 .hero-actions {
   position: absolute;
   z-index: 4;
-  top: 50%;
-  left: calc(50% + clamp(148px, 26vw, 350px));
+  top: calc(50% + 20px);
+  left: calc(50% + clamp(280px, 32vw, 500px));
   transform: translateY(-50%);
 }
+/* ================= 메인 화살표 끝 ================= */
 
 /* ================= 4. PAGE2.HTML — TAKOYAKI MENU ================= */
 .tako-catalog-page {
@@ -331,7 +371,7 @@ h2 { margin: 0 0 28px; font-size: 24px; }
 .tako-catalog-page .bn .sub,
 .tako-catalog-page .bn .note {
   position: absolute;
-  top: 24px;
+  top: 54px;
   z-index: 4;
   color: var(--ink-black);
 }
@@ -366,7 +406,7 @@ h2 { margin: 0 0 28px; font-size: 24px; }
 
 .tako-catalog-page .big {
   position: absolute;
-  top: 30%;
+  top: 42%;
   right: 0;
   left: 0;
   z-index: 2;
@@ -380,7 +420,19 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   letter-spacing: -0.01em;
 }
 
-.tako-catalog-page .big .o { width: 0.92em; margin: 0 0.02em; transform: rotate(-8deg); }
+.tako-catalog-page .big .o {
+  position: relative;
+  top: -28px;
+  width: 0.92em;
+  margin: 0 0.02em;
+  transform: rotate(-8deg);
+  transition: transform 220ms ease;
+  cursor: pointer;
+}
+
+.tako-catalog-page .big .o:hover {
+  transform: rotate(-8deg) scale(1.08);
+}
 
 @media (max-width: 700px) {
   .tako-catalog-page .bn .note { display: none; }
@@ -447,11 +499,19 @@ h2 { margin: 0 0 28px; font-size: 24px; }
 .tk-menu-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 28px;
+  justify-content: flex-start;
+  gap: 4px;
+  padding-left: clamp(0px, 1vw, 16px);
+  margin-top: 72px;
+  margin-bottom: 18px;
 }
 
 .tk-menu-heading h2 { margin: 0; }
+.tk-menu-heading .page-arrow--menu {
+  position: relative;
+  left: -12px;
+  top: -2px;
+}
 
 .tako-catalog-page .ev {
   display: grid;
@@ -459,7 +519,7 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   gap: 18px;
 }
 
-.tako-catalog-page .events { background-color: var(--surface-muted); }
+.tako-catalog-page .events { background-color: transparent; }
 
 .tako-catalog-page .card {
   position: relative;
@@ -469,6 +529,21 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   border-radius: 18px;
   background-color: var(--card-pale);
   color: var(--ink-black);
+}
+
+.tako-catalog-page .event-card {
+  cursor: pointer;
+  transition: border-color 220ms ease;
+  border: 1px solid transparent;
+}
+
+.tako-catalog-page .event-card:hover {
+  border-color: rgba(23, 23, 21, 0.12);
+}
+
+.tako-catalog-page .event-card:focus-visible {
+  outline: 3px solid var(--orange-logo);
+  outline-offset: 4px;
 }
 
 .tako-catalog-page .card h3,
@@ -484,12 +559,25 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   width: 38%;
   height: 68%;
   object-fit: contain;
+  transition: transform 220ms ease;
 }
 
 .tako-catalog-page .card .handbox { width: 48%; height: 96%; }
 .tako-catalog-page .card .cookie {
-  top: 50%;
-  transform: translateY(-40%) rotate(-8deg);
+  top: 22%;
+  bottom: auto;
+  height: 58%;
+  transform: translateY(-12%) rotate(-8deg);
+}
+
+.tako-catalog-page .event-card:hover .cookie,
+.tako-catalog-page .event-card:focus-within .cookie {
+  transform: translateY(-12%) rotate(-8deg) scale(1.08);
+}
+
+.tako-catalog-page .event-card:hover .handbox,
+.tako-catalog-page .event-card:focus-within .handbox {
+  transform: scale(1.08);
 }
 
 .tako-catalog-page .tk-clock-wrap {
@@ -641,99 +729,113 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   color: var(--ink-muted);
 }
 
-.noren-curtain-wrap { position: relative; max-width: 920px; margin: 0 auto 36px; padding-top: 12px; }
-.noren-rod { width: 100%; height: 11px; border-radius: 999px; background-color: var(--ink-black); }
-
-@keyframes norenBreeze {
-  0%, 100% { transform: perspective(650px) rotateX(0deg) skewX(0deg); }
-  30% { transform: perspective(650px) rotateX(13deg) skewX(-1.4deg); }
-  65% { transform: perspective(650px) rotateX(6deg) skewX(1.1deg); }
-}
-
-.noren-panels {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
-  padding: 0 20px;
-  margin-top: -2px;
-}
-
-.noren-panel {
+.noren-curtain-wrap {
+  position: relative;
+  width: min(1240px, calc(100vw - 32px));
+  max-width: 1240px;
   height: 265px;
-  padding: 20px 10px 28px;
-  background-color: var(--accent-red);
-  color: var(--accent-yellow);
-  border-radius: 0 0 10px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 44px;
-  box-shadow: 0 16px 28px rgba(200, 40, 30, 0.18);
-  transform-origin: top center;
-  animation: norenBreeze 4.6s ease-in-out infinite;
-}
-
-.noren-panel:nth-child(2) { animation-delay: 0.35s; }
-.noren-panel:nth-child(3) { animation-delay: 0.7s; }
-.noren-panel:nth-child(4) { animation-delay: 1.05s; }
-.noren-panel:nth-child(5) { animation-delay: 1.4s; }
-
-.noren-wave { width: 100%; height: 22px; background-color: var(--accent-yellow); }
-
-.noren-emblem { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-
-.noren-emblem .kanji {
+  margin: 72px auto 36px;
   display: grid;
-  width: 62px;
-  height: 62px;
   place-items: center;
-  border: 2px solid var(--accent-yellow);
-  border-radius: 50%;
-  font-size: 23px;
-  font-weight: 900;
 }
 
-.noren-emblem small { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--white); }
+/* ================= 움직이는 배달 길 시작 ================= */
+.noren-delivery-track {
+  position: absolute;
+  inset: 50% 0 auto;
+  z-index: 1;
+  height: 58px;
+  color: var(--ink-black);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.noren-track-line {
+  position: absolute;
+  right: 58px;
+  bottom: 8px;
+  left: 58px;
+  border-top: 4px dashed var(--accent-orange);
+}
+
+.noren-track-store,
+.noren-track-home,
+.noren-track-bike {
+  position: absolute;
+  bottom: 0;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+}
+
+.noren-track-store { left: 0; }
+.noren-track-home { right: 0; }
+
+.noren-track-store svg,
+.noren-track-home svg,
+.noren-track-bike svg {
+  width: 100%;
+  height: 100%;
+}
+
+.noren-track-bike {
+  z-index: 2;
+  bottom: 18px;
+  color: var(--accent-orange);
+  animation: noren-bike-route 8s linear infinite;
+}
+
+@keyframes noren-bike-route {
+  0% {
+    left: 8%;
+    transform: scaleX(1);
+  }
+  49% {
+    left: calc(92% - 48px);
+    transform: scaleX(1);
+  }
+  51% {
+    left: calc(92% - 48px);
+    transform: scaleX(-1);
+  }
+  100% {
+    left: 8%;
+    transform: scaleX(-1);
+  }
+}
+/* ================= 움직이는 배달 길 끝 ================= */
+
+@keyframes iiFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.015); }
+}
+
+.noren-ii-image {
+  position: relative;
+  z-index: 3;
+  width: min(520px, 80vw);
+  height: 265px;
+  object-fit: contain;
+  display: block;
+  transform-origin: center;
+  animation: iiFloat 3.8s ease-in-out infinite;
+  filter: drop-shadow(0 16px 22px rgba(23, 23, 21, 0.14));
+}
 
 .noren-intro-caption {
   max-width: 620px;
   margin: 0 auto;
   text-align: center;
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.8;
   color: var(--ink-muted);
   word-break: keep-all;
+  transform: translateY(24px);
 }
 
 .washi-menu-layout {
-  display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
-  gap: 36px;
-  align-items: start;
-}
-
-.washi-vertical-header {
-  position: sticky;
-  top: 112px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-
-.washi-vertical-header .en-sub {
-  writing-mode: vertical-rl;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  color: var(--accent-orange);
-}
-
-.washi-vertical-header h1 {
-  writing-mode: vertical-rl;
-  font-size: 26px;
-  font-weight: 900;
-  letter-spacing: 0.18em;
+  display: block;
 }
 
 .washi-menu-grid {
@@ -779,21 +881,13 @@ h2 { margin: 0 0 28px; font-size: 24px; }
 .washi-menu-card:hover .washi-card-img img { transform: scale(1.06) rotate(-3deg); }
 
 .washi-card-body {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   flex: 1;
 }
 
-.washi-vertical-title {
-  display: flex;
-  gap: 4px;
-  padding-right: 8px;
-  border-right: 1px solid var(--line-subtle);
-}
-
-.washi-vertical-title .en { writing-mode: vertical-rl; font-size: 9px; font-weight: 700; color: var(--ink-muted); }
-.washi-vertical-title h2 { writing-mode: vertical-rl; font-size: 18px; font-weight: 900; letter-spacing: 0.12em; }
+.washi-card-title { font-size: 18px; font-weight: 900; }
 
 .washi-card-info { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
 .washi-card-info p { font-size: 13px; line-height: 1.65; color: var(--ink-muted); word-break: keep-all; }
@@ -808,7 +902,16 @@ h2 { margin: 0 0 28px; font-size: 24px; }
 
 .washi-card-footer strong { font-size: 15px; font-weight: 900; }
 
+.add-tako-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .btn-add-tako {
+  display: inline-block;
   padding: 6px 14px;
   border: 1px solid var(--ink-black);
   border-radius: 999px;
@@ -820,8 +923,7 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
-.btn-add-tako:hover,
-.btn-add-tako.is-added {
+.btn-add-tako:hover {
   background-color: var(--accent-orange);
   border-color: var(--accent-orange);
   color: var(--white);
@@ -833,6 +935,22 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   color: var(--white);
   cursor: not-allowed;
 }
+
+.add-complete { display: none; }
+.add-tako-toggle:checked + .washi-card-img + .washi-card-body .btn-add-tako {
+  background-color: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: var(--white);
+}
+
+.add-tako-toggle:checked + .washi-card-img + .washi-card-body .add-default { display: none; }
+.add-tako-toggle:checked + .washi-card-img + .washi-card-body .add-complete { display: inline; }
+
+.menu-experience-page:has(#add-tako-1:checked) .ball-1,
+.menu-experience-page:has(#add-tako-2:checked) .ball-2,
+.menu-experience-page:has(#add-tako-3:checked) .ball-3,
+.menu-experience-page:has(#add-tako-4:checked) .ball-4,
+.menu-experience-page:has(#add-tako-5:checked) .ball-5 { opacity: 1; }
 
 /* 포춘쿠키 섹션 */
 .fortune-cookie-section { padding: 48px 28px; text-align: center; }
@@ -860,6 +978,13 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   place-items: center;
 }
 
+.cookie-stage summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.cookie-stage summary::-webkit-details-marker { display: none; }
+
 .cookie-trigger {
   position: relative;
   z-index: 3;
@@ -885,7 +1010,7 @@ h2 { margin: 0 0 28px; font-size: 24px; }
 }
 
 .cookie-trigger:hover .cookie-illustration { transform: translateX(-50%) translateY(-3px) rotate(-3deg); }
-.cookie-stage.is-cracked .cookie-illustration { opacity: 0; transform: translateX(-50%) scale(0.82) rotate(6deg); }
+.cookie-stage[open] .cookie-illustration { opacity: 0; transform: translateX(-50%) scale(0.82) rotate(6deg); }
 
 .cookie-click-hint {
   position: absolute;
@@ -899,10 +1024,12 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   letter-spacing: 0.1em;
 }
 
-.cookie-stage.is-cracked .cookie-click-hint { opacity: 0; pointer-events: none; }
+.cookie-stage[open] .cookie-click-hint { opacity: 0; pointer-events: none; }
 
 .fortune-paper {
   position: absolute;
+  top: 50%;
+  left: 50%;
   z-index: 4;
   width: min(300px, 84vw);
   padding: 20px 22px;
@@ -915,12 +1042,12 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   align-items: center;
   gap: 6px;
   opacity: 0;
-  transform: scale(0.45) rotate(-4deg);
+  transform: translate(-50%, -50%) scale(0.45) rotate(-4deg);
   pointer-events: none;
   transition: opacity 420ms ease 140ms, transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
 }
 
-.cookie-stage.is-cracked .fortune-paper { opacity: 1; transform: scale(1) rotate(-1.5deg); pointer-events: auto; }
+.cookie-stage[open] .fortune-paper { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-1.5deg); pointer-events: auto; }
 .paper-tag { font-size: 10px; font-weight: 900; letter-spacing: 0.16em; color: #555; }
 .paper-discount { font-size: 34px; font-weight: 950; line-height: 1.05; }
 .paper-msg { font-size: 13px; font-weight: 600; color: var(--ink-muted); }
@@ -935,21 +1062,23 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   color: #555;
 }
 
-.btn-retry-cookie {
-  padding: 9px 18px;
-  border: 1px solid rgba(23, 23, 21, 0.24);
-  border-radius: 999px;
-  background-color: var(--white);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
+.menu-experience-page:has(.add-tako-toggle:checked) .box-holder {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
-.btn-retry-cookie:hover { background-color: var(--ink-black); color: var(--white); }
+.menu-experience-page:has(.add-tako-toggle:checked) .receipt-card {
+  opacity: 1;
+  transform: translateY(calc(-50%)) rotate(2deg);
+}
 
-/* 스크롤 박스 담김 + 영수증 + 배달중 배너 */
-.package-scroll-section { position: relative; height: 230vh; background-color: var(--white); }
+.menu-experience-page:has(.add-tako-toggle:checked) .discount-sticker {
+  opacity: 1;
+  transform: translateY(0) rotate(-4deg);
+}
+
+/* 박스 패키징 + 영수증 + 배달중 배너 */
+.package-scroll-section { position: relative; background-color: var(--white); }
 
 .package-sticky-stage {
   position: sticky;
@@ -988,7 +1117,6 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   transition: opacity 480ms ease, transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.box-holder.is-visible { opacity: 1; transform: translateY(0) scale(1); }
 .hand-box-img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 22px 30px rgba(23, 23, 21, 0.16)); }
 
 .packed-takos {
@@ -1008,8 +1136,6 @@ h2 { margin: 0 0 28px; font-size: 24px; }
 }
 
 .packed-ball { width: 165%; height: 165%; object-fit: contain; opacity: 0; transition: opacity 320ms ease; }
-.packed-ball.is-packed { opacity: 1; }
-
 .receipt-card {
   position: absolute;
   top: 50%;
@@ -1024,7 +1150,6 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   transition: opacity 420ms ease, transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.receipt-card.is-risen { opacity: 1; transform: translateY(-50%) rotate(0deg); }
 .receipt-body { padding: 24px 20px 20px; }
 
 .receipt-brand {
@@ -1104,7 +1229,6 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   transition: opacity 280ms ease, transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.discount-sticker.is-stamped { opacity: 1; transform: scale(1) rotate(12deg); }
 .sticker-sub, .sticker-applied { font-size: 10px; font-weight: 900; color: #666; }
 .discount-sticker strong { font-size: 18px; font-weight: 950; }
 
@@ -1156,10 +1280,6 @@ h2 { margin: 0 0 28px; font-size: 24px; }
 
   .tako-catalog-page .menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-  .washi-menu-layout { grid-template-columns: 1fr; gap: 20px; }
-  .washi-vertical-header { position: static; flex-direction: row; }
-  .washi-vertical-header .en-sub,
-  .washi-vertical-header h1 { writing-mode: horizontal-tb; }
   .washi-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .package-visual-arena { flex-direction: column; height: auto; }
@@ -1172,7 +1292,6 @@ h2 { margin: 0 0 28px; font-size: 24px; }
     margin-top: 20px;
     transform: translateY(36px) rotate(2deg);
   }
-  .receipt-card.is-risen { transform: translateY(0) rotate(0deg); }
   .footer-inner { flex-direction: column; }
 }
 
@@ -1184,7 +1303,16 @@ h2 { margin: 0 0 28px; font-size: 24px; }
 @media (max-width: 640px) {
   .header-inner { height: 68px; padding: 0 20px; }
   .hamburger { right: 18px; }
-  .hero-actions { left: calc(50% + clamp(130px, 40vw, 156px)); }
+  .hero-actions {
+    left: auto;
+    right: 20px;
+  }
+  .tk-menu-heading {
+    gap: 2px;
+    padding-left: 0;
+    margin-top: 48px;
+    margin-bottom: 14px;
+  }
   .tako-catalog-page > section { margin-bottom: 52px; padding: 0 16px; }
   .tako-catalog-page .card { min-height: 210px; padding: 20px; }
   .tako-catalog-page .tk-clock-wrap { padding: 20px 8px 36px; }
@@ -1200,9 +1328,7 @@ h2 { margin: 0 0 28px; font-size: 24px; }
   .package-sticky-stage { width: calc(100% - 24px); }
 
   .noren-meta-bar { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .noren-panels { gap: 6px; padding: 0 6px; }
-  .noren-panel { height: 185px; padding: 14px 4px; gap: 28px; }
-  .noren-emblem .kanji { width: 42px; height: 42px; font-size: 16px; }
+  .noren-ii-image { width: min(430px, 92vw); height: 210px; }
   .washi-menu-grid { grid-template-columns: 1fr; }
   .box-holder { width: min(380px, 94vw); }
   .receipt-card { width: min(270px, 78%); }

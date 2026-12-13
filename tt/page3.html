@@ -33,85 +33,61 @@
   </header>
 
   <main class="tako-menu-main">
-    <!-- 1. 레드 노렌(のれん) 5단 히어로 섹션 -->
+    <!-- 1. 5단 히어로 섹션 -->
     <section class="noren-hero-section" aria-label="PIPE TAKO 브랜드 노렌">
       <div class="noren-meta-bar">
-        <span>PROJECT · PIPE TAKO!</span>
-        <span>5 FLAVORS TAKOYAKI MENU</span>
-        <span>CRAFTED FRESH TO ORDER</span>
+        
       </div>
 
       <div class="noren-curtain-wrap">
-        <div class="noren-rod" aria-hidden="true"></div>
-        <div class="noren-panels">
-          <div class="noren-panel">
-            <div class="noren-wave"></div>
-            <div class="noren-emblem">
-              <span class="kanji">焼</span>
-              <small>ORIGINAL</small>
-            </div>
-          </div>
-          <div class="noren-panel">
-            <div class="noren-wave"></div>
-            <div class="noren-emblem">
-              <span class="kanji">葱</span>
-              <small>NEGI</small>
-            </div>
-          </div>
-          <div class="noren-panel">
-            <div class="noren-wave"></div>
-            <div class="noren-emblem">
-              <span class="kanji">辛</span>
-              <small>SPICY</small>
-            </div>
-          </div>
-          <div class="noren-panel">
-            <div class="noren-wave"></div>
-            <div class="noren-emblem">
-              <span class="kanji">酪</span>
-              <small>CHEESE</small>
-            </div>
-          </div>
-          <div class="noren-panel">
-            <div class="noren-wave"></div>
-            <div class="noren-emblem">
-              <span class="kanji">山葵</span>
-              <small>WASABI</small>
-            </div>
-          </div>
+        <!-- 움직이는 배달 길 시작 -->
+        <div class="noren-delivery-track" aria-hidden="true">
+          <span class="noren-track-store">
+            <svg viewBox="0 0 64 64">
+              <path d="M12 27h40l-4-13H16l-4 13ZM15 27v25h34V27M24 52V38h16v14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="noren-track-line"></span>
+          <span class="noren-track-bike">
+            <svg viewBox="0 0 64 64">
+              <circle cx="15" cy="47" r="7" fill="none" stroke="currentColor" stroke-width="4"/>
+              <circle cx="49" cy="47" r="7" fill="none" stroke="currentColor" stroke-width="4"/>
+              <path d="M15 47h14l8-17 12 17H29m8-17h12M37 30l-7-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="noren-track-home">
+            <svg viewBox="0 0 64 64">
+              <path d="M8 30 32 9l24 21M14 27v27h36V27M26 54V40h12v14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
         </div>
+        <!-- 움직이는 배달 길 끝 -->
+        <img src="img/ii.png" alt="다섯 가지 타코야끼를 굽는 주물 팬" class="noren-ii-image">
       </div>
 
       <p class="noren-intro-caption">
-        200℃ 주물 팬에서 겉은 바삭하고 속은 촉촉하게 구워낸 다섯 가지 시그니처 타코야끼.<br>
-        원하는 메뉴를 담아 아래 포춘쿠키로 오늘의 할인 혜택을 확인해보세요.
+        전용 기계로 빠르게 구워 바삭바삭한 다섯 가지 시그니처 타코야끼 배달해드립니다<br>
+        원하는 메뉴를 담아 아래 포춘쿠키로 오늘의 할인 혜택을 확인해보세요
       </p>
     </section>
 
     <!-- 2. 화지(和紙) 여백 & 세로쓰기(縦書き) 메뉴판 그리드 -->
-    <section class="washi-menu-section" aria-labelledby="washiMenuHeading">
+    <section class="washi-menu-section" aria-label="타코야끼 메뉴 소개">
       <div class="washi-menu-layout">
-        <div class="washi-vertical-header">
-          <span class="en-sub">Menu List</span>
-          <h1 id="washiMenuHeading">お品書き · 메뉴 소개</h1>
-        </div>
-
         <div class="washi-menu-grid">
           <!-- 01. 오리지널 -->
           <article class="washi-menu-card" data-flavor="오리지널 타코야끼" data-price="4500">
+            <input type="checkbox" id="add-tako-1" class="add-tako-toggle">
             <div class="washi-card-img">
               <img src="img/image.png" alt="오리지널 타코야끼">
             </div>
             <div class="washi-card-body">
-              <div class="washi-vertical-title">
-                <span class="en">Original</span>
-                <h2>오리지널</h2>
-              </div>
+              <h2 class="washi-card-title">오리지널</h2>
               <div class="washi-card-info">
                 <p>진한 특제 타코 소스와 고소한 마요네즈가 어우러진 클래식 대표 메뉴</p>
                 <div class="washi-card-footer">
                   <strong>4,500원</strong>
-                  <button type="button" class="btn-add-tako" data-img="img/image.png" data-name="오리지널" data-price="4500">+ 담기</button>
+                  <label for="add-tako-1" class="btn-add-tako"><span class="add-default">+ 담기</span><span class="add-complete">담기 완료 ✓</span></label>
                 </div>
               </div>
             </div>
@@ -119,19 +95,17 @@
 
           <!-- 02. 파(네기) -->
           <article class="washi-menu-card" data-flavor="네기 파 타코야끼" data-price="5000">
+            <input type="checkbox" id="add-tako-2" class="add-tako-toggle">
             <div class="washi-card-img">
               <img src="img/image (1).png" alt="네기 파 타코야끼">
             </div>
             <div class="washi-card-body">
-              <div class="washi-vertical-title">
-                <span class="en">Negi Green Onion</span>
-                <h2>네기 · 파</h2>
-              </div>
+              <h2 class="washi-card-title">네기 · 파</h2>
               <div class="washi-card-info">
                 <p>아삭하고 향긋한 대파 링을 듬뿍 올려 끝맛까지 깔끔한 인기 조합</p>
                 <div class="washi-card-footer">
                   <strong>5,000원</strong>
-                  <button type="button" class="btn-add-tako" data-img="img/image (1).png" data-name="네기 · 파" data-price="5000">+ 담기</button>
+                  <label for="add-tako-2" class="btn-add-tako"><span class="add-default">+ 담기</span><span class="add-complete">담기 완료 ✓</span></label>
                 </div>
               </div>
             </div>
@@ -139,19 +113,17 @@
 
           <!-- 03. 스파이시 -->
           <article class="washi-menu-card" data-flavor="스파이시 타코야끼" data-price="5000">
+            <input type="checkbox" id="add-tako-3" class="add-tako-toggle">
             <div class="washi-card-img">
               <img src="img/image (2).png" alt="스파이시 타코야끼">
             </div>
             <div class="washi-card-body">
-              <div class="washi-vertical-title">
-                <span class="en">Spicy Chili</span>
-                <h2>스파이시</h2>
-              </div>
+              <h2 class="washi-card-title">스파이시</h2>
               <div class="washi-card-info">
                 <p>입안 가득 화끈하게 퍼지는 매콤한 특제 칠리 소스의 중독적인 풍미</p>
                 <div class="washi-card-footer">
                   <strong>5,000원</strong>
-                  <button type="button" class="btn-add-tako" data-img="img/image (2).png" data-name="스파이시" data-price="5000">+ 담기</button>
+                  <label for="add-tako-3" class="btn-add-tako"><span class="add-default">+ 담기</span><span class="add-complete">담기 완료 ✓</span></label>
                 </div>
               </div>
             </div>
@@ -159,19 +131,17 @@
 
           <!-- 04. 치즈 -->
           <article class="washi-menu-card" data-flavor="체다 치즈 타코야끼" data-price="5500">
+            <input type="checkbox" id="add-tako-4" class="add-tako-toggle">
             <div class="washi-card-img">
               <img src="img/image (3).png" alt="치즈 타코야끼">
             </div>
             <div class="washi-card-body">
-              <div class="washi-vertical-title">
-                <span class="en">Cheddar Cheese</span>
-                <h2>체다 치즈</h2>
-              </div>
+              <h2 class="washi-card-title">체다 치즈</h2>
               <div class="washi-card-info">
                 <p>뜨거운 반죽 위에서 부드럽게 녹아내리는 짭조름한 옐로우 치즈 소스</p>
                 <div class="washi-card-footer">
                   <strong>5,500원</strong>
-                  <button type="button" class="btn-add-tako" data-img="img/image (3).png" data-name="체다 치즈" data-price="5500">+ 담기</button>
+                  <label for="add-tako-4" class="btn-add-tako"><span class="add-default">+ 담기</span><span class="add-complete">담기 완료 ✓</span></label>
                 </div>
               </div>
             </div>
@@ -179,19 +149,17 @@
 
           <!-- 05. 와사비 -->
           <article class="washi-menu-card" data-flavor="와사비 크림 타코야끼" data-price="5500">
+            <input type="checkbox" id="add-tako-5" class="add-tako-toggle">
             <div class="washi-card-img">
               <img src="img/image (4).png" alt="와사비 타코야끼">
             </div>
             <div class="washi-card-body">
-              <div class="washi-vertical-title">
-                <span class="en">Wasabi Cream</span>
-                <h2>와사비</h2>
-              </div>
+              <h2 class="washi-card-title">와사비</h2>
               <div class="washi-card-info">
                 <p>알싸하게 코끝을 스치는 와사비 크림 소스로 느끼함 없이 즐기는 별미</p>
                 <div class="washi-card-footer">
                   <strong>5,500원</strong>
-                  <button type="button" class="btn-add-tako" data-img="img/image (4).png" data-name="와사비" data-price="5500">+ 담기</button>
+                  <label for="add-tako-5" class="btn-add-tako"><span class="add-default">+ 담기</span><span class="add-complete">담기 완료 ✓</span></label>
                 </div>
               </div>
             </div>
@@ -207,11 +175,11 @@
         <h2 id="fortuneHeading">포춘쿠키를 깨뜨려 할인 종이를 뽑아보세요</h2>
         <p class="fortune-sub">쿠키를 클릭하면 사라지고 오늘의 랜덤 할인 쿠폰이 나타납니다.</p>
 
-        <div class="cookie-stage" id="cookieStage">
-          <button type="button" class="cookie-trigger" id="cookieBtn" aria-label="포춘쿠키 깨뜨리기">
+        <details class="cookie-stage" id="cookieStage">
+          <summary class="cookie-trigger" aria-label="포춘쿠키 깨뜨리기">
             <img src="img/pp.png" alt="" class="cookie-illustration">
             <span class="cookie-click-hint" id="cookieHint">CLICK TO CRACK!</span>
-          </button>
+          </summary>
 
           <div class="fortune-paper" id="fortunePaper" aria-live="polite">
             <span class="paper-tag">LUCKY DISCOUNT</span>
@@ -219,13 +187,11 @@
             <p class="paper-msg" id="paperMsg">오늘의 행운! 전 메뉴 20% 즉시 할인</p>
             <span class="paper-scroll-guide">↓ 아래로 스크롤해 박스에 담기</span>
           </div>
-        </div>
-
-        <button type="button" class="btn-retry-cookie" id="retryCookieBtn">쿠키 다시 뽑기 ↻</button>
+        </details>
       </div>
     </section>
 
-    <!-- 4. 스크롤 연동: 박스 잡는 이미지 + 타코야끼 정갈하게 담김 + 영수증 & 배달중 배너 -->
+    <!-- 4. 박스 패키징 + 타코야끼 정갈하게 담김 + 영수증 & 배달중 배너 -->
     <section class="package-scroll-section" id="packageScrollSection" aria-label="타코야끼 박스 패키징 및 영수증 확인">
       <div class="package-sticky-stage">
         <div class="package-stage-header">
@@ -240,12 +206,11 @@
 
             <!-- 선택한 메뉴만 담기는 3x2 박스 -->
             <div class="packed-takos" id="packedTakos">
-              <img alt="" class="packed-ball ball-1">
-              <img alt="" class="packed-ball ball-2">
-              <img alt="" class="packed-ball ball-3">
-              <img alt="" class="packed-ball ball-4">
-              <img alt="" class="packed-ball ball-5">
-              <img alt="" class="packed-ball ball-6">
+              <img src="img/image.png" alt="" class="packed-ball ball-1">
+              <img src="img/image (1).png" alt="" class="packed-ball ball-2">
+              <img src="img/image (2).png" alt="" class="packed-ball ball-3">
+              <img src="img/image (3).png" alt="" class="packed-ball ball-4">
+              <img src="img/image (4).png" alt="" class="packed-ball ball-5">
             </div>
           </div>
 
@@ -255,11 +220,15 @@
                 <strong>PIPE TAKO!</strong>
                 <span>ORDER RECEIPT #2026</span>
               </div>
-              <ul class="receipt-items" id="receiptItems"></ul>
+              <ul class="receipt-items" id="receiptItems">
+                <li><span>오리지널 타코야끼</span><span>4,500원</span></li>
+                <li><span>네기 · 파 타코야끼</span><span>5,000원</span></li>
+                <li><span>스파이시 타코야끼</span><span>5,000원</span></li>
+              </ul>
               <div class="receipt-summary">
-                <div><span>주문 합계</span><span id="receiptSubtotal">0원</span></div>
-                <div class="discount-row"><span>포춘쿠키 할인</span><span id="receiptDiscountAmt">- 0원</span></div>
-                <div class="total-row"><strong>최종 결제금액</strong><strong id="receiptFinalTotal">0원</strong></div>
+                <div><span>주문 합계</span><span id="receiptSubtotal">14,500원</span></div>
+                <div class="discount-row"><span>포춘쿠키 할인</span><span id="receiptDiscountAmt">- 2,900원</span></div>
+                <div class="total-row"><strong>최종 결제금액</strong><strong id="receiptFinalTotal">11,600원</strong></div>
               </div>
               <div class="receipt-barcode">|||| ||| || |||| ||| ||||</div>
 
@@ -297,145 +266,5 @@
       </nav>
     </div>
   </footer>
-
-  <script>
-    (() => {
-      let selectedItems = [];
-
-      const receiptItemsEl = document.getElementById('receiptItems');
-      const receiptSubtotalEl = document.getElementById('receiptSubtotal');
-      const receiptDiscountAmtEl = document.getElementById('receiptDiscountAmt');
-      const receiptFinalTotalEl = document.getElementById('receiptFinalTotal');
-      const packedBalls = Array.from(document.querySelectorAll('.packed-ball'));
-      const addButtons = Array.from(document.querySelectorAll('.btn-add-tako'));
-
-      const fortunes = [
-        { label: '10% OFF', rate: 0.10, msg: '소소한 행복! 전 메뉴 10% 할인 쿠폰' },
-        { label: '15% OFF', rate: 0.15, msg: '기분 좋은 한입! 15% 할인 당첨' },
-        { label: '20% OFF', rate: 0.20, msg: '오늘의 행운! 전 메뉴 20% 즉시 할인' },
-        { label: '30% OFF', rate: 0.30, msg: '대박 운세! 셰프 추천 30% 스페셜 할인' },
-        { label: '50% OFF', rate: 0.50, msg: '슈퍼 럭키! 오늘 주문 반값 50% 할인' }
-      ];
-      let currentFortune = fortunes[2];
-
-      function formatWon(num) {
-        return Math.round(num).toLocaleString('ko-KR') + '원';
-      }
-
-      function updateReceipt() {
-        receiptItemsEl.innerHTML = selectedItems
-          .map((item) => `<li><span>${item.name}</span><span>${formatWon(item.price)}</span></li>`)
-          .join('');
-
-        const subtotal = selectedItems.reduce((sum, item) => sum + item.price, 0);
-        const discountAmt = Math.round((subtotal * currentFortune.rate) / 100) * 100;
-        const finalTotal = Math.max(0, subtotal - discountAmt);
-
-        receiptSubtotalEl.textContent = formatWon(subtotal);
-        receiptDiscountAmtEl.textContent = `- ${formatWon(discountAmt)}`;
-        receiptFinalTotalEl.textContent = formatWon(finalTotal);
-      }
-
-      addButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (selectedItems.length >= packedBalls.length) return;
-
-          const name = btn.dataset.name;
-          const price = Number(btn.dataset.price);
-          const img = btn.dataset.img;
-
-          selectedItems.push({ name, price, img });
-          packedBalls[selectedItems.length - 1].src = img;
-          updateReceipt();
-          handlePackageScroll();
-
-          const isFull = selectedItems.length === packedBalls.length;
-          if (isFull) {
-            addButtons.forEach((addButton) => {
-              addButton.disabled = true;
-              addButton.textContent = '박스 가득 참';
-              addButton.classList.remove('is-added');
-            });
-            return;
-          }
-
-          const originalText = btn.textContent;
-          btn.textContent = '담김 ✓';
-          btn.classList.add('is-added');
-          setTimeout(() => {
-            if (selectedItems.length < packedBalls.length) {
-              btn.textContent = originalText;
-            }
-            btn.classList.remove('is-added');
-          }, 900);
-        });
-      });
-
-      const cookieStage = document.getElementById('cookieStage');
-      const cookieBtn = document.getElementById('cookieBtn');
-      const retryCookieBtn = document.getElementById('retryCookieBtn');
-      const paperDiscount = document.getElementById('paperDiscount');
-      const paperMsg = document.getElementById('paperMsg');
-      const stickerValue = document.getElementById('stickerValue');
-
-      function crackCookie() {
-        if (cookieStage.classList.contains('is-cracked')) return;
-        currentFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
-        paperDiscount.textContent = currentFortune.label;
-        paperMsg.textContent = currentFortune.msg;
-        stickerValue.textContent = currentFortune.label;
-        updateReceipt();
-        cookieStage.classList.add('is-cracked');
-      }
-
-      cookieBtn.addEventListener('click', crackCookie);
-      retryCookieBtn.addEventListener('click', () => {
-        cookieStage.classList.remove('is-cracked');
-      });
-
-      const scrollSection = document.getElementById('packageScrollSection');
-      const boxHolder = document.getElementById('boxHolder');
-      const receiptCard = document.getElementById('receiptCard');
-      const discountSticker = document.getElementById('discountSticker');
-
-      function handlePackageScroll() {
-        const rect = scrollSection.getBoundingClientRect();
-        const scrollableDistance = rect.height - window.innerHeight;
-        if (scrollableDistance <= 0) return;
-
-        const progress = Math.min(Math.max(-rect.top / scrollableDistance, 0), 1);
-
-        boxHolder.classList.toggle('is-visible', progress >= 0.05);
-
-        packedBalls.forEach((ball, index) => {
-          const threshold = 0.18 + index * 0.055;
-          ball.classList.toggle(
-            'is-packed',
-            index < selectedItems.length && progress >= threshold
-          );
-        });
-
-        const hasItems = selectedItems.length > 0;
-        const lastBallThreshold = hasItems
-          ? 0.18 + (selectedItems.length - 1) * 0.055
-          : Infinity;
-        const receiptThreshold = lastBallThreshold + 0.04;
-
-        receiptCard.classList.toggle(
-          'is-risen',
-          hasItems && progress >= receiptThreshold
-        );
-        discountSticker.classList.toggle(
-          'is-stamped',
-          hasItems && progress >= receiptThreshold + 0.1
-        );
-      }
-
-      window.addEventListener('scroll', handlePackageScroll, { passive: true });
-      window.addEventListener('resize', handlePackageScroll);
-      updateReceipt();
-      handlePackageScroll();
-    })();
-  </script>
 </body>
 </html>
