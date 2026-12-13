@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수제 타코야끼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="tako-catalog-page has-hamburger">
+
+<header class="site-header site-header--floating">
+  <div class="header-inner">
+    <input type="checkbox" id="navToggle" class="nav-toggle" aria-label="메뉴 열기">
+    <label for="navToggle" class="hamburger" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </label>
+
+    <a href="index.html" class="logo">PIPE <span>TAKO!</span></a>
+
+    <nav class="gnb side-nav" aria-label="주요 메뉴">
+      <div class="side-nav-heading">
+        <span>MENU</span>
+        <label for="navToggle" class="btn-close" aria-label="메뉴 닫기">×</label>
+      </div>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="page2.html" class="active" aria-current="page">DELIVERY HOME</a></li>
+        <li><a href="page3.html">TAKO MENU</a></li>
+      </ul>
+    </nav>
+    <label for="navToggle" class="nav-backdrop" aria-label="메뉴 닫기"></label>
+  </div>
+</header>
+
+<!-- 배너 -->
+<header class="bn">
+  <div class="sub">따끈따끈, 갓 구운<br><b>수제 타코야끼</b></div>
+  <div class="note"><em>오픈 기념 EVENT</em><br>첫 주문 3,000원 할인</div>
+  <div class="big"><span>T</span><span>A</span><span>K</span><img class="o" src="img/image.png" alt="O"><span>!</span></div>
+</header>
+
+<!-- 메인메뉴 -->
+<section>
+  <div class="tk-menu-heading">
+    <h2>메인메뉴</h2>
+    <a class="page-arrow page-arrow--menu" href="page3.html" aria-label="전체 타코야끼 메뉴 보기">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+      </svg>
+    </a>
+  </div>
+  <div class="menu">
+    <div class="item"><div class="pic"><img src="img/image.png" alt="오리지널"></div><b>오리지널 타코야끼</b><span>6알 4,000원</span></div>
+    <div class="item"><div class="pic"><img src="img/image (1).png" alt="파"></div><b>파 타코야끼</b><span>6알 4,500원</span></div>
+    <div class="item"><div class="pic"><img src="img/image (2).png" alt="매콤"></div><b>매콤 타코야끼</b><span>6알 4,500원</span></div>
+    <div class="item"><div class="pic"><img src="img/image (3).png" alt="치즈"></div><b>치즈 타코야끼</b><span>6알 4,800원</span></div>
+    <div class="item"><div class="pic"><img src="img/image (4).png" alt="와사비"></div><b>와사비 타코야끼</b><span>6알 4,800원</span></div>
+  </div>
+</section>
+
+<!-- 이벤트 -->
+<section class="events">
+  <h2>이벤트</h2>
+  <div class="ev">
+    <div class="card event-card" tabindex="0" role="button" aria-label="포춘쿠키 이벤트 확인"><h3>포춘쿠키 깨고<br>랜덤 할인!</h3><p>최대 3,000원<br>즉시 할인 쿠폰</p><img class="cookie" src="img/pp.png" alt="포춘쿠키"></div>
+    <div class="card event-card" tabindex="0" role="button" aria-label="방문포장 할인 이벤트 확인"><h3>타코앱 방문포장<br><em>3,000원 할인</em></h3><p>갓 구운 타코야끼,<br>앱 주문 시 할인!</p><img class="handbox" src="img/box.png" alt="포장 박스를 든 손"></div>
+  </div>
+</section>
+
+<!-- 시계 -->
+<div class="tk-clock-wrap">
+  <div class="tk-clock-layout">
+    <p class="tk-clock-message tk-clock-message--left">당신은</p>
+    <div class="tk-clock" role="img" aria-label="계속 움직이는 타코야끼 시계">
+      <i class="tk-tick" style="--tk-angle: 30deg"></i>
+      <i class="tk-tick" style="--tk-angle: 60deg"></i>
+      <i class="tk-tick" style="--tk-angle: 120deg"></i>
+      <i class="tk-tick" style="--tk-angle: 150deg"></i>
+      <i class="tk-tick" style="--tk-angle: 210deg"></i>
+      <i class="tk-tick" style="--tk-angle: 240deg"></i>
+      <i class="tk-tick" style="--tk-angle: 300deg"></i>
+      <i class="tk-tick" style="--tk-angle: 330deg"></i>
+      <img class="tk-food tk-food-12" src="img/image.png" alt="12시 타코야끼">
+      <img class="tk-food tk-food-3" src="img/image (2).png" alt="3시 타코야끼">
+      <img class="tk-food tk-food-6" src="img/image (3).png" alt="6시 타코야끼">
+      <img class="tk-food tk-food-9" src="img/image (4).png" alt="9시 타코야끼">
+      <i class="tk-hand tk-minute-hand"></i>
+      <i class="tk-hand tk-hour-hand"></i>
+      <img class="tk-center-food" src="img/image (1).png" alt="">
+    </div>
+    <p class="tk-clock-message tk-clock-message--right">배고프다...</p>
+  </div>
+</div>
+</body>
+</html>

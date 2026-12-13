@@ -1,0 +1,1344 @@
+/*
+  CSS 안내
+  1. 공통 초기화와 색상
+  2. 공통 GNB와 화살표
+  3. 인덱스 메인 비주얼
+  4. 페이지2 배너·메뉴·시계
+  5. 페이지3 메뉴·쿠폰·패키지
+  6. 푸터
+  7. 반응형과 모션 설정
+*/
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+/* ================= 1. RESET & VARIABLES ================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-cream: #FFFFFF;
+  --accent-yellow: #F7D426;
+  --accent-orange: #FF5A1F;
+  --orange-light: #FF9A2E;
+  --orange-logo: var(--accent-orange);
+  --orange-pale: #FFF4D8;
+  --card-pale: #F7E6C6;
+  --surface-muted: #F4F4F4;
+  --accent-red: #C8281E;
+  --ink-black: #171715;
+  --ink-muted: #615D55;
+  --white: #FFFFFF;
+  --line-subtle: rgba(23, 23, 21, 0.1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--ink-black);
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+section { padding: 56px 6vw; }
+h2 { margin: 0 0 28px; font-size: 24px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--accent-orange);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+/* ================= 2. HEADER & HAMBURGER DRAWER ================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.header-inner {
+  position: relative;
+  max-width: 1320px;
+  height: 76px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= 인덱스 GNB 로고 시작 ================= */
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: "Arial Black", Impact, "Apple SD Gothic Neo", sans-serif;
+  font-size: 26px;
+  font-weight: 950;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.logo span { color: var(--accent-orange); }
+/* ================= 인덱스 GNB 로고 끝 ================= */
+
+.nav-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hamburger {
+  position: absolute;
+  top: 50%;
+  right: 48px;
+  z-index: 103;
+  display: flex;
+  width: 44px;
+  height: 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 50%;
+  background-color: rgba(23, 23, 21, 0.035);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 180ms ease;
+}
+
+.hamburger:hover { background-color: rgba(23, 23, 21, 0.085); }
+
+.hamburger span {
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--ink-black);
+}
+
+.nav-toggle:focus-visible + .hamburger {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+
+.nav-toggle:checked + .hamburger { opacity: 0; pointer-events: none; }
+.site-header:has(.nav-toggle:checked) { backdrop-filter: none; background-color: #FFFFFF; }
+
+.side-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 110;
+  display: flex;
+  width: min(360px, 84vw);
+  height: 100dvh;
+  padding: 30px 32px;
+  flex-direction: column;
+  background-color: var(--white);
+  box-shadow: -16px 0 48px rgba(23, 23, 21, 0.14);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(105%);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease, visibility 320ms;
+  overflow-y: auto;
+}
+
+.side-nav-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-subtle);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.btn-close {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.btn-close:hover { background-color: rgba(23, 23, 21, 0.06); }
+
+.side-nav ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 32px;
+  list-style: none;
+}
+
+.side-nav a {
+  display: block;
+  padding: 15px 4px;
+  border-bottom: 1px solid var(--line-subtle);
+  font-size: clamp(19px, 4.5vw, 22px);
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  transition: color 180ms ease, padding-left 180ms ease;
+}
+
+.side-nav a:hover,
+.side-nav a.active {
+  color: var(--accent-orange);
+  padding-left: 8px;
+}
+
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  background-color: rgba(23, 23, 21, 0.42);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 320ms ease, visibility 320ms ease;
+}
+
+.nav-toggle:checked ~ .side-nav {
+  transform: translateX(0);
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-toggle:checked ~ .nav-backdrop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.site-header--floating {
+  top: 14px;
+  width: min(1320px, calc(100% - 48px));
+  margin: 14px auto 0;
+  border: 1px solid var(--line-subtle);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(23, 23, 21, 0.07);
+}
+
+.site-header--floating .header-inner { height: 68px; padding: 0 28px; }
+.site-header--floating .hamburger { right: 24px; }
+
+/* ================= 페이지 화살표 시작 ================= */
+.page-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-black);
+  font-weight: 900;
+  line-height: 1;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.page-arrow:hover { color: var(--orange-logo); transform: translateX(6px); }
+.page-arrow:focus-visible { outline: 2px solid var(--orange-logo); outline-offset: 4px; }
+.page-arrow--hero { width: 162px; height: 162px; }
+.page-arrow--menu { width: 162px; height: 162px; margin-top: -14px; }
+.page-arrow svg { width: 102px; height: 102px; }
+/* ================= 페이지 화살표 끝 ================= */
+
+/* ================= 3. INDEX.HTML — MAIN HERO ================= */
+/* ================= 메인 화면 시작 ================= */
+.hero-poster {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  height: calc(100svh - 76px);
+  min-height: 540px;
+  max-height: 1000px;
+  background-color: var(--bg-cream);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(22, 22, 22, 0.08);
+}
+/* ================= 메인 화면 끝 ================= */
+
+/* ================= 타코야끼 캔버스 시작 ================= */
+.hero-tako-rain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-tako-rain img {
+  position: absolute;
+  width: clamp(140px, 16vw, 300px);
+  height: clamp(140px, 16vw, 300px);
+  object-fit: contain;
+  filter: drop-shadow(0 10px 10px rgba(23, 23, 21, 0.12));
+  animation: heroTakoyakiFloat 5s ease-in-out infinite alternate;
+}
+
+.hero-tako-rain img:nth-child(1) { left: 4%; top: 18%; }
+.hero-tako-rain img:nth-child(2) { left: 20%; top: 28%; animation-delay: -1s; }
+.hero-tako-rain img:nth-child(3) { left: 36%; top: 12%; animation-delay: -2s; }
+.hero-tako-rain img:nth-child(4) { right: 32%; top: 24%; animation-delay: -3s; }
+.hero-tako-rain img:nth-child(5) { right: 17%; top: 10%; animation-delay: -4s; }
+.hero-tako-rain img:nth-child(6) { right: 3%; top: 32%; animation-delay: -1.5s; }
+.hero-tako-rain img:nth-child(7) { left: 8%; bottom: 8%; animation-delay: -2.5s; }
+.hero-tako-rain img:nth-child(8) { left: 24%; bottom: 2%; animation-delay: -4.5s; }
+.hero-tako-rain img:nth-child(9) { left: 42%; bottom: 8%; animation-delay: -0.5s; }
+.hero-tako-rain img:nth-child(10) { right: 38%; bottom: 3%; animation-delay: -3.5s; }
+.hero-tako-rain img:nth-child(11) { right: 20%; bottom: 10%; animation-delay: -2.2s; }
+.hero-tako-rain img:nth-child(12) { right: 4%; bottom: 4%; animation-delay: -1.2s; }
+
+@keyframes heroTakoyakiFloat {
+  from { transform: translateY(-8px) rotate(-4deg); }
+  to { transform: translateY(12px) rotate(5deg); }
+}
+/* ================= 타코야끼 캔버스 끝 ================= */
+
+/* ================= 메인 가운데 로고 시작 ================= */
+.hero-logo {
+  position: relative;
+  z-index: 3;
+  font-size: clamp(56px, 10vw, 128px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  paint-order: stroke fill;
+  pointer-events: none;
+  text-shadow: 0 3px 14px rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+  -webkit-text-stroke: 1px var(--bg-cream);
+}
+
+.hero-logo span { color: var(--accent-orange); }
+/* ================= 메인 가운데 로고 끝 ================= */
+
+/* ================= 메인 화살표 시작 ================= */
+.hero-actions {
+  position: absolute;
+  z-index: 4;
+  top: calc(50% + 20px);
+  left: calc(50% + clamp(280px, 32vw, 500px));
+  transform: translateY(-50%);
+}
+/* ================= 메인 화살표 끝 ================= */
+
+/* ================= 4. PAGE2.HTML — TAKOYAKI MENU ================= */
+.tako-catalog-page {
+  background-color: var(--white);
+  color: var(--ink-black);
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+.tako-catalog-page .bn {
+  position: relative;
+  height: clamp(380px, 38vw, 540px);
+  overflow: hidden;
+  background-color: var(--white);
+}
+
+.tako-catalog-page .bn .sub,
+.tako-catalog-page .bn .note {
+  position: absolute;
+  top: 54px;
+  z-index: 4;
+  color: var(--ink-black);
+}
+
+.tako-catalog-page .bn .sub {
+  left: 6vw;
+  font-size: clamp(20px, 3.2vw, 40px);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.tako-catalog-page .bn .sub b { color: var(--orange-logo); }
+
+.tako-catalog-page .bn .note {
+  right: 6vw;
+  font-size: clamp(14px, 1.8vw, 22px);
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: right;
+}
+
+.tako-catalog-page .bn .note em {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  background-color: var(--orange-logo);
+  color: var(--white);
+  font-size: 0.7em;
+  font-style: normal;
+}
+
+.tako-catalog-page .big {
+  position: absolute;
+  top: 42%;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--orange-logo);
+  font-family: 'Black Han Sans', 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(110px, 22vw, 330px);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+
+.tako-catalog-page .big .o {
+  position: relative;
+  top: -28px;
+  width: 0.92em;
+  margin: 0 0.02em;
+  transform: rotate(-8deg);
+  transition: transform 220ms ease;
+  cursor: pointer;
+}
+
+.tako-catalog-page .big .o:hover {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+@media (max-width: 700px) {
+  .tako-catalog-page .bn .note { display: none; }
+}
+
+.tako-catalog-page > footer {
+  padding: 24px;
+  opacity: 0.6;
+  font-size: 13px;
+  text-align: center;
+}
+
+.tako-catalog-page > section {
+  max-width: 1200px;
+  margin: 0 auto 72px;
+  padding: 0 24px;
+}
+
+.tako-catalog-page > section h2 {
+  margin-bottom: 24px;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 900;
+}
+
+.tako-catalog-page .menu {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tako-catalog-page .item {
+  display: flex;
+  min-width: 0;
+  padding: 12px 12px 18px;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line-subtle);
+  border-radius: 16px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.tako-catalog-page .pic {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: var(--orange-pale);
+  padding: 4%;
+}
+
+.tako-catalog-page .pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tako-catalog-page .item b { display: block; margin-top: 14px; font-size: 15px; }
+.tako-catalog-page .item > span { color: var(--orange-logo); font-size: 14px; font-weight: 800; opacity: 0.75; }
+
+.tk-menu-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding-left: clamp(0px, 1vw, 16px);
+  margin-top: 72px;
+  margin-bottom: 18px;
+}
+
+.tk-menu-heading h2 { margin: 0; }
+.tk-menu-heading .page-arrow--menu {
+  position: relative;
+  left: -12px;
+  top: -2px;
+}
+
+.tako-catalog-page .ev {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tako-catalog-page .events { background-color: transparent; }
+
+.tako-catalog-page .card {
+  position: relative;
+  min-height: 230px;
+  padding: 26px;
+  overflow: hidden;
+  border-radius: 18px;
+  background-color: var(--card-pale);
+  color: var(--ink-black);
+}
+
+.tako-catalog-page .event-card {
+  cursor: pointer;
+  transition: border-color 220ms ease;
+  border: 1px solid transparent;
+}
+
+.tako-catalog-page .event-card:hover {
+  border-color: rgba(23, 23, 21, 0.12);
+}
+
+.tako-catalog-page .event-card:focus-visible {
+  outline: 3px solid var(--orange-logo);
+  outline-offset: 4px;
+}
+
+.tako-catalog-page .card h3,
+.tako-catalog-page .card p { position: relative; z-index: 1; }
+.tako-catalog-page .card h3 { margin-bottom: 14px; font-size: clamp(20px, 3vw, 28px); line-height: 1.3; }
+.tako-catalog-page .card h3 em { color: var(--orange-logo); font-style: normal; }
+.tako-catalog-page .card p { margin-top: 12px; font-weight: 700; line-height: 1.5; }
+
+.tako-catalog-page .card img {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  width: 38%;
+  height: 68%;
+  object-fit: contain;
+  transition: transform 220ms ease;
+}
+
+.tako-catalog-page .card .handbox { width: 48%; height: 96%; }
+.tako-catalog-page .card .cookie {
+  top: 22%;
+  bottom: auto;
+  height: 58%;
+  transform: translateY(-12%) rotate(-8deg);
+}
+
+.tako-catalog-page .event-card:hover .cookie,
+.tako-catalog-page .event-card:focus-within .cookie {
+  transform: translateY(-12%) rotate(-8deg) scale(1.08);
+}
+
+.tako-catalog-page .event-card:hover .handbox,
+.tako-catalog-page .event-card:focus-within .handbox {
+  transform: scale(1.08);
+}
+
+.tako-catalog-page .tk-clock-wrap {
+  --cw: min(520px, 86vw);
+  position: relative;
+  display: block;
+  margin: 40px auto 72px;
+  background-color: var(--orange-light);
+  padding: 20px 0 44px;
+}
+
+.tako-catalog-page .tk-clock-layout {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tako-catalog-page .tk-clock-message {
+  position: absolute;
+  top: 50%;
+  width: calc((100% - var(--cw)) / 2 - var(--cw) * .05);
+  margin: 0;
+  color: #fff;
+  font-size: clamp(18px, 3vw, 30px);
+  font-weight: 900;
+  text-align: center;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+.tako-catalog-page .tk-clock-message--left { left: 0; }
+.tako-catalog-page .tk-clock-message--right { right: 0; }
+
+.tako-catalog-page .tk-clock {
+  position: relative;
+  width: var(--cw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--orange-light);
+  flex: 0 0 auto;
+}
+
+.tako-catalog-page .tk-clock img { max-width: none; }
+
+.tako-catalog-page .tk-tick {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--tk-angle));
+}
+
+.tako-catalog-page .tk-tick::before {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 8%;
+  background-color: var(--white);
+  content: "";
+}
+
+.tako-catalog-page .tk-food {
+  position: absolute;
+  width: 21%;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+
+.tako-catalog-page .tk-food-12 { left: 50%; top: 6%; }
+.tako-catalog-page .tk-food-3 { left: 94%; top: 50%; }
+.tako-catalog-page .tk-food-6 { left: 50%; top: 94%; }
+.tako-catalog-page .tk-food-9 { left: 6%; top: 50%; }
+
+.tako-catalog-page .tk-hand {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--tk-angle));
+}
+
+.tako-catalog-page .tk-hand::before {
+  position: absolute;
+  bottom: 50%;
+  left: calc(50% - 4.5px);
+  width: 9px;
+  height: var(--tk-length);
+  border-radius: 999px;
+  background-color: var(--tk-color);
+  content: "";
+}
+
+.tako-catalog-page .tk-minute-hand {
+  --tk-angle: 55deg;
+  --tk-length: 33%;
+  --tk-color: var(--white);
+  animation: tk-minute-turn 8s linear infinite;
+}
+
+.tako-catalog-page .tk-hour-hand {
+  --tk-angle: -60deg;
+  --tk-length: 24%;
+  --tk-color: #d8f0b8;
+  animation: tk-hour-turn 96s linear infinite;
+}
+
+.tako-catalog-page .tk-center-food {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 13%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes tk-minute-turn {
+  from { transform: rotate(55deg); }
+  to { transform: rotate(415deg); }
+}
+
+@keyframes tk-hour-turn {
+  from { transform: rotate(-60deg); }
+  to { transform: rotate(300deg); }
+}
+
+/* ================= 5. PAGE3.HTML — TAKO MENU EXPERIENCE ================= */
+.tako-menu-main { background-color: var(--white); padding-top: 28px; }
+
+.noren-hero-section,
+.washi-menu-section,
+.fortune-cookie-section {
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto 80px;
+}
+
+.noren-hero-section { padding: 20px 16px 44px; }
+
+.noren-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 22px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line-subtle);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.noren-curtain-wrap {
+  position: relative;
+  width: min(1240px, calc(100vw - 32px));
+  max-width: 1240px;
+  height: 265px;
+  margin: 72px auto 36px;
+  display: grid;
+  place-items: center;
+}
+
+/* ================= 움직이는 배달 길 시작 ================= */
+.noren-delivery-track {
+  position: absolute;
+  inset: 50% 0 auto;
+  z-index: 1;
+  height: 58px;
+  color: var(--ink-black);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.noren-track-line {
+  position: absolute;
+  right: 58px;
+  bottom: 8px;
+  left: 58px;
+  border-top: 4px dashed var(--accent-orange);
+}
+
+.noren-track-store,
+.noren-track-home,
+.noren-track-bike {
+  position: absolute;
+  bottom: 0;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+}
+
+.noren-track-store { left: 0; }
+.noren-track-home { right: 0; }
+
+.noren-track-store svg,
+.noren-track-home svg,
+.noren-track-bike svg {
+  width: 100%;
+  height: 100%;
+}
+
+.noren-track-bike {
+  z-index: 2;
+  bottom: 18px;
+  color: var(--accent-orange);
+  animation: noren-bike-route 8s linear infinite;
+}
+
+@keyframes noren-bike-route {
+  0% {
+    left: 8%;
+    transform: scaleX(1);
+  }
+  49% {
+    left: calc(92% - 48px);
+    transform: scaleX(1);
+  }
+  51% {
+    left: calc(92% - 48px);
+    transform: scaleX(-1);
+  }
+  100% {
+    left: 8%;
+    transform: scaleX(-1);
+  }
+}
+/* ================= 움직이는 배달 길 끝 ================= */
+
+@keyframes iiFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.015); }
+}
+
+.noren-ii-image {
+  position: relative;
+  z-index: 3;
+  width: min(520px, 80vw);
+  height: 265px;
+  object-fit: contain;
+  display: block;
+  transform-origin: center;
+  animation: iiFloat 3.8s ease-in-out infinite;
+  filter: drop-shadow(0 16px 22px rgba(23, 23, 21, 0.14));
+}
+
+.noren-intro-caption {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--ink-muted);
+  word-break: keep-all;
+  transform: translateY(24px);
+}
+
+.washi-menu-layout {
+  display: block;
+}
+
+.washi-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 26px;
+}
+
+.washi-menu-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  border: 1px solid rgba(23, 23, 21, 0.09);
+  border-radius: 18px;
+  padding: 18px;
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.washi-menu-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--ink-black);
+  box-shadow: 0 16px 32px rgba(23, 23, 21, 0.07);
+}
+
+.washi-card-img {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background-color: #FAF9F6;
+}
+
+.washi-card-img img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 14px rgba(23, 23, 21, 0.14));
+  transition: transform 260ms ease;
+}
+
+.washi-menu-card:hover .washi-card-img img { transform: scale(1.06) rotate(-3deg); }
+
+.washi-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.washi-card-title { font-size: 18px; font-weight: 900; }
+
+.washi-card-info { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.washi-card-info p { font-size: 13px; line-height: 1.65; color: var(--ink-muted); word-break: keep-all; }
+
+.washi-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(23, 23, 21, 0.14);
+}
+
+.washi-card-footer strong { font-size: 15px; font-weight: 900; }
+
+.add-tako-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-add-tako {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--ink-black);
+  border-radius: 999px;
+  background-color: var(--white);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.btn-add-tako:hover {
+  background-color: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: var(--white);
+}
+
+.btn-add-tako:disabled {
+  background-color: var(--ink-black);
+  border-color: var(--ink-black);
+  color: var(--white);
+  cursor: not-allowed;
+}
+
+.add-complete { display: none; }
+.add-tako-toggle:checked + .washi-card-img + .washi-card-body .btn-add-tako {
+  background-color: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: var(--white);
+}
+
+.add-tako-toggle:checked + .washi-card-img + .washi-card-body .add-default { display: none; }
+.add-tako-toggle:checked + .washi-card-img + .washi-card-body .add-complete { display: inline; }
+
+.menu-experience-page:has(#add-tako-1:checked) .ball-1,
+.menu-experience-page:has(#add-tako-2:checked) .ball-2,
+.menu-experience-page:has(#add-tako-3:checked) .ball-3,
+.menu-experience-page:has(#add-tako-4:checked) .ball-4,
+.menu-experience-page:has(#add-tako-5:checked) .ball-5 { opacity: 1; }
+
+/* 포춘쿠키 섹션 */
+.fortune-cookie-section { padding: 48px 28px; text-align: center; }
+
+.fortune-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  background-color: var(--accent-yellow);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  border-radius: 999px;
+}
+
+.fortune-cookie-section h2 { font-size: clamp(24px, 3.6vw, 38px); font-weight: 950; margin-bottom: 8px; }
+.fortune-sub { font-size: 14px; color: var(--ink-muted); margin-bottom: 36px; }
+
+.cookie-stage {
+  position: relative;
+  width: min(520px, 100%);
+  height: 300px;
+  margin: 0 auto 24px;
+  display: grid;
+  place-items: center;
+}
+
+.cookie-stage summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.cookie-stage summary::-webkit-details-marker { display: none; }
+
+.cookie-trigger {
+  position: relative;
+  z-index: 3;
+  width: 300px;
+  height: 260px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cookie-illustration {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: clamp(220px, 30vw, 260px);
+  height: clamp(198px, 27vw, 235px);
+  object-fit: contain;
+  transform: translateX(-50%);
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.cookie-trigger:hover .cookie-illustration { transform: translateX(-50%) translateY(-3px) rotate(-3deg); }
+.cookie-stage[open] .cookie-illustration { opacity: 0; transform: translateX(-50%) scale(0.82) rotate(6deg); }
+
+.cookie-click-hint {
+  position: absolute;
+  bottom: -6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--ink-black);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.cookie-stage[open] .cookie-click-hint { opacity: 0; pointer-events: none; }
+
+.fortune-paper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+  width: min(300px, 84vw);
+  padding: 20px 22px;
+  background-color: var(--white);
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  box-shadow: 0 16px 32px rgba(23, 23, 21, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.45) rotate(-4deg);
+  pointer-events: none;
+  transition: opacity 420ms ease 140ms, transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+}
+
+.cookie-stage[open] .fortune-paper { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-1.5deg); pointer-events: auto; }
+.paper-tag { font-size: 10px; font-weight: 900; letter-spacing: 0.16em; color: #555; }
+.paper-discount { font-size: 34px; font-weight: 950; line-height: 1.05; }
+.paper-msg { font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+
+.paper-scroll-guide {
+  margin-top: 6px;
+  padding: 4px 12px;
+  border: 1px solid #dedede;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #555;
+}
+
+.menu-experience-page:has(.add-tako-toggle:checked) .box-holder {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.menu-experience-page:has(.add-tako-toggle:checked) .receipt-card {
+  opacity: 1;
+  transform: translateY(calc(-50%)) rotate(2deg);
+}
+
+.menu-experience-page:has(.add-tako-toggle:checked) .discount-sticker {
+  opacity: 1;
+  transform: translateY(0) rotate(-4deg);
+}
+
+/* 박스 패키징 + 영수증 + 배달중 배너 */
+.package-scroll-section { position: relative; background-color: var(--white); }
+
+.package-sticky-stage {
+  position: sticky;
+  top: 76px;
+  min-height: calc(100vh - 76px);
+  width: min(1320px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 20px 0 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.package-stage-header { text-align: center; margin-bottom: 18px; }
+.package-stage-header h2 { font-size: clamp(26px, 3.8vw, 42px); font-weight: 950; margin-bottom: 6px; }
+.package-stage-header p { font-size: 14px; color: var(--ink-muted); }
+
+.package-visual-arena {
+  position: relative;
+  width: min(1140px, 100%);
+  height: clamp(460px, 60vh, 620px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.box-holder {
+  position: relative;
+  width: min(620px, 50vw, calc(100% - 560px));
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateY(48px) scale(0.92);
+  transition: opacity 480ms ease, transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hand-box-img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 22px 30px rgba(23, 23, 21, 0.16)); }
+
+.packed-takos {
+  position: absolute;
+  z-index: 2;
+  top: 69%;
+  left: 50%;
+  width: 44%;
+  height: 28%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.packed-ball { width: 165%; height: 165%; object-fit: contain; opacity: 0; transition: opacity 320ms ease; }
+.receipt-card {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: min(290px, 34vw);
+  background-color: var(--white);
+  border: 1px solid #d8d8d8;
+  border-radius: 6px;
+  box-shadow: 0 18px 34px rgba(23, 23, 21, 0.14);
+  opacity: 0;
+  transform: translateY(calc(-50% + 36px)) rotate(2deg);
+  transition: opacity 420ms ease, transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.receipt-body { padding: 24px 20px 20px; }
+
+.receipt-brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed #c9c9c9;
+}
+
+.receipt-brand strong { font-size: 18px; font-weight: 950; }
+.receipt-brand span { font-size: 10px; font-weight: 700; color: var(--ink-muted); }
+
+.receipt-items {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed rgba(23, 23, 21, 0.22);
+}
+
+.receipt-items li,
+.receipt-summary > div { display: flex; justify-content: space-between; }
+
+.receipt-summary { display: grid; gap: 6px; font-size: 13px; }
+.receipt-summary .discount-row { color: var(--accent-orange); font-weight: 800; }
+.receipt-summary .total-row { margin-top: 6px; padding-top: 10px; border-top: 1px solid #c9c9c9; font-size: 16px; }
+.receipt-barcode { margin-top: 14px; text-align: center; font-size: 12px; letter-spacing: 0.24em; color: var(--ink-muted); }
+
+/* 추가된 배달중입니다 배너 */
+.delivery-status-banner {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: var(--ink-black);
+  color: var(--accent-yellow);
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.delivery-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-orange);
+  animation: pulseDot 1.2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.5; }
+}
+
+.discount-sticker {
+  position: absolute;
+  top: -28px;
+  right: -24px;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background-color: var(--white);
+  border: 1.5px solid #d8d8d8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 22px rgba(23, 23, 21, 0.15);
+  opacity: 0;
+  transform: scale(2.2) rotate(-25deg);
+  transition: opacity 280ms ease, transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sticker-sub, .sticker-applied { font-size: 10px; font-weight: 900; color: #666; }
+.discount-sticker strong { font-size: 18px; font-weight: 950; }
+
+/* ================= 6. FOOTER ================= */
+.site-footer {
+  padding: 56px 48px 44px;
+  border-radius: 40px 40px 0 0;
+  background-color: var(--ink-black);
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.footer-logo { margin-bottom: 12px; color: var(--white); font-size: 24px; font-weight: 950; }
+.footer-logo span { color: var(--accent-orange); }
+.footer-info { font-size: 13px; line-height: 1.75; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.footer-links a {
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.footer-links a:hover {
+  border-color: var(--accent-yellow);
+  background-color: var(--accent-yellow);
+  color: var(--ink-black);
+}
+
+/* ================= 7. RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .tako-catalog-page .tk-clock-layout { flex-direction: column; gap: 12px; }
+  .tako-catalog-page .tk-clock-message {
+    position: static;
+    width: auto;
+    transform: none;
+  }
+
+  .tako-catalog-page .menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .washi-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .package-visual-arena { flex-direction: column; height: auto; }
+  .box-holder { width: min(420px, 80vw); }
+  .receipt-card {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(340px, 88vw);
+    margin-top: 20px;
+    transform: translateY(36px) rotate(2deg);
+  }
+  .footer-inner { flex-direction: column; }
+}
+
+@media (max-width: 768px) {
+  .tako-catalog-page .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tako-catalog-page .ev { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .header-inner { height: 68px; padding: 0 20px; }
+  .hamburger { right: 18px; }
+  .hero-actions {
+    left: auto;
+    right: 20px;
+  }
+  .tk-menu-heading {
+    gap: 2px;
+    padding-left: 0;
+    margin-top: 48px;
+    margin-bottom: 14px;
+  }
+  .tako-catalog-page > section { margin-bottom: 52px; padding: 0 16px; }
+  .tako-catalog-page .card { min-height: 210px; padding: 20px; }
+  .tako-catalog-page .tk-clock-wrap { padding: 20px 8px 36px; }
+  .tako-catalog-page .tk-clock-layout { gap: 4px; }
+  .tako-catalog-page .tk-clock-message { font-size: clamp(11px, 3.3vw, 16px); }
+  .site-header--floating { top: 10px; width: calc(100% - 24px); margin-top: 10px; }
+  .site-header--floating .header-inner { height: 62px; padding: 0 20px; }
+  .site-header--floating .hamburger { right: 14px; }
+
+  .noren-hero-section,
+  .washi-menu-section,
+  .fortune-cookie-section,
+  .package-sticky-stage { width: calc(100% - 24px); }
+
+  .noren-meta-bar { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .noren-ii-image { width: min(430px, 92vw); height: 210px; }
+  .washi-menu-grid { grid-template-columns: 1fr; }
+  .box-holder { width: min(380px, 94vw); }
+  .receipt-card { width: min(270px, 78%); }
+  .site-footer { padding: 42px 20px 32px; border-radius: 28px 28px 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
