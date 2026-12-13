@@ -3,108 +3,439 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BRAND &amp; PACKAGE — PIPE TAKO!</title>
+  <title>TAKO MENU — PIPE TAKO!</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-  <header class="site-header">
+<body class="sub-page menu-experience-page has-hamburger">
+  <!-- 상단 헤더 -->
+  <header class="site-header site-header--floating">
     <div class="header-inner">
+      <input type="checkbox" id="navToggle" class="nav-toggle" aria-label="메뉴 열기">
+      <label for="navToggle" class="hamburger" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </label>
+
       <a href="index.html" class="logo">PIPE <span>TAKO!</span></a>
-      <nav class="gnb">
-        <a href="index.html">HOME</a>
-        <a href="page2.html">MENU POSTER</a>
-        <a href="page3.html" class="active">BRAND &amp; PACKAGE</a>
+
+      <nav class="gnb side-nav" aria-label="주요 메뉴">
+        <div class="side-nav-heading">
+          <span>MENU</span>
+          <label for="navToggle" class="btn-close" aria-label="메뉴 닫기">×</label>
+        </div>
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="page2.html">DELIVERY HOME</a></li>
+          <li><a href="page3.html" class="active" aria-current="page">TAKO MENU</a></li>
+        </ul>
       </nav>
-      <a href="index.html" class="header-badge">← MAIN</a>
+      <label for="navToggle" class="nav-backdrop" aria-label="메뉴 닫기"></label>
     </div>
   </header>
 
-  <main class="poster-page-wrapper">
-    <div class="poster-page-intro">
-      <div>
-        <h1>BRAND &amp; PACKAGE POSTER</h1>
-        <p>무쇠 팬의 열기부터 손에 쥐는 크라프트 박스까지, 파이프 타코의 제작 과정 포스터</p>
+  <main class="tako-menu-main">
+    <!-- 1. 레드 노렌(のれん) 5단 히어로 섹션 -->
+    <section class="noren-hero-section" aria-label="PIPE TAKO 브랜드 노렌">
+      <div class="noren-meta-bar">
+        <span>PROJECT · PIPE TAKO!</span>
+        <span>5 FLAVORS TAKOYAKI MENU</span>
+        <span>CRAFTED FRESH TO ORDER</span>
       </div>
-      <span>CRAFT PROCESS / 01—03</span>
-    </div>
 
-    <div class="brand-poster-grid">
-      <!-- 카드 1: 무쇠 팬 -->
-      <article class="brand-poster-card">
-        <div class="poster-top-caption">
-          PROCESS 01 · CAST IRON MOLD
-          <span>200℃ HIGH-HEAT BAKING</span>
-        </div>
-        <img src="img/ii.png" alt="14구 타코야끼 팬">
-        <div>
-          <div class="poster-bottom-typo" style="margin-bottom: 16px;">
-            <h2>Heavy Pan<br>In<span class="dash"></span>the kitchen</h2>
-            <p>열보존율이 뛰어난 주물 팬을 사용해 겉면은 바삭하게, 속은 촉촉하게 구워냅니다.</p>
+      <div class="noren-curtain-wrap">
+        <div class="noren-rod" aria-hidden="true"></div>
+        <div class="noren-panels">
+          <div class="noren-panel">
+            <div class="noren-wave"></div>
+            <div class="noren-emblem">
+              <span class="kanji">焼</span>
+              <small>ORIGINAL</small>
+            </div>
           </div>
-          <ul class="spec-list">
-            <li><span>조리 온도</span><strong>200℃ ~ 220℃</strong></li>
-            <li><span>팬 규격</span><strong>14구 주물 몰드</strong></li>
-          </ul>
+          <div class="noren-panel">
+            <div class="noren-wave"></div>
+            <div class="noren-emblem">
+              <span class="kanji">葱</span>
+              <small>NEGI</small>
+            </div>
+          </div>
+          <div class="noren-panel">
+            <div class="noren-wave"></div>
+            <div class="noren-emblem">
+              <span class="kanji">辛</span>
+              <small>SPICY</small>
+            </div>
+          </div>
+          <div class="noren-panel">
+            <div class="noren-wave"></div>
+            <div class="noren-emblem">
+              <span class="kanji">酪</span>
+              <small>CHEESE</small>
+            </div>
+          </div>
+          <div class="noren-panel">
+            <div class="noren-wave"></div>
+            <div class="noren-emblem">
+              <span class="kanji">山葵</span>
+              <small>WASABI</small>
+            </div>
+          </div>
         </div>
-      </article>
+      </div>
 
-      <!-- 카드 2: 전용 패키지 박스 -->
-      <article class="brand-poster-card">
-        <div class="poster-top-caption">
-          PROCESS 02 · KRAFT PACKAGE
-          <span>AIR-VENT TAKEOUT BOX</span>
-        </div>
-        <img src="img/box.png" alt="크라프트 타코야끼 박스">
-        <div>
-          <div class="poster-bottom-typo" style="margin-bottom: 16px;">
-            <h2>Warm Box<br>In<span class="dash"></span>your hands</h2>
-            <p>수증기로 인해 눅눅해지지 않도록 설계된 친환경 크라프트 전용 박스에 담아드립니다.</p>
-          </div>
-          <ul class="spec-list">
-            <li><span>패키지 소재</span><strong>내유성 크라프트 지류</strong></li>
-            <li><span>수용 용량</span><strong>8알 / 12알 선택</strong></li>
-          </ul>
-        </div>
-      </article>
+      <p class="noren-intro-caption">
+        200℃ 주물 팬에서 겉은 바삭하고 속은 촉촉하게 구워낸 다섯 가지 시그니처 타코야끼.<br>
+        원하는 메뉴를 담아 아래 포춘쿠키로 오늘의 할인 혜택을 확인해보세요.
+      </p>
+    </section>
 
-      <!-- 카드 3: 완성된 시그니처 -->
-      <article class="brand-poster-card">
-        <div class="poster-top-caption">
-          PROCESS 03 · FRESH TOPPING
-          <span>MADE TO ORDER</span>
+    <!-- 2. 화지(和紙) 여백 & 세로쓰기(縦書き) 메뉴판 그리드 -->
+    <section class="washi-menu-section" aria-labelledby="washiMenuHeading">
+      <div class="washi-menu-layout">
+        <div class="washi-vertical-header">
+          <span class="en-sub">Menu List</span>
+          <h1 id="washiMenuHeading">お品書き · 메뉴 소개</h1>
         </div>
-        <img src="img/image.png" alt="완성된 타코야끼">
-        <div>
-          <div class="poster-bottom-typo" style="margin-bottom: 16px;">
-            <h2>Fresh Tako<br>In<span class="dash"></span>the moment</h2>
-            <p>미리 구워두지 않고 주문과 동시에 토핑을 올려 가장 맛있는 온도로 제공합니다.</p>
+
+        <div class="washi-menu-grid">
+          <!-- 01. 오리지널 -->
+          <article class="washi-menu-card" data-flavor="오리지널 타코야끼" data-price="4500">
+            <div class="washi-card-img">
+              <img src="img/image.png" alt="오리지널 타코야끼">
+            </div>
+            <div class="washi-card-body">
+              <div class="washi-vertical-title">
+                <span class="en">Original</span>
+                <h2>오리지널</h2>
+              </div>
+              <div class="washi-card-info">
+                <p>진한 특제 타코 소스와 고소한 마요네즈가 어우러진 클래식 대표 메뉴</p>
+                <div class="washi-card-footer">
+                  <strong>4,500원</strong>
+                  <button type="button" class="btn-add-tako" data-img="img/image.png" data-name="오리지널" data-price="4500">+ 담기</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02. 파(네기) -->
+          <article class="washi-menu-card" data-flavor="네기 파 타코야끼" data-price="5000">
+            <div class="washi-card-img">
+              <img src="img/image (1).png" alt="네기 파 타코야끼">
+            </div>
+            <div class="washi-card-body">
+              <div class="washi-vertical-title">
+                <span class="en">Negi Green Onion</span>
+                <h2>네기 · 파</h2>
+              </div>
+              <div class="washi-card-info">
+                <p>아삭하고 향긋한 대파 링을 듬뿍 올려 끝맛까지 깔끔한 인기 조합</p>
+                <div class="washi-card-footer">
+                  <strong>5,000원</strong>
+                  <button type="button" class="btn-add-tako" data-img="img/image (1).png" data-name="네기 · 파" data-price="5000">+ 담기</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03. 스파이시 -->
+          <article class="washi-menu-card" data-flavor="스파이시 타코야끼" data-price="5000">
+            <div class="washi-card-img">
+              <img src="img/image (2).png" alt="스파이시 타코야끼">
+            </div>
+            <div class="washi-card-body">
+              <div class="washi-vertical-title">
+                <span class="en">Spicy Chili</span>
+                <h2>스파이시</h2>
+              </div>
+              <div class="washi-card-info">
+                <p>입안 가득 화끈하게 퍼지는 매콤한 특제 칠리 소스의 중독적인 풍미</p>
+                <div class="washi-card-footer">
+                  <strong>5,000원</strong>
+                  <button type="button" class="btn-add-tako" data-img="img/image (2).png" data-name="스파이시" data-price="5000">+ 담기</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04. 치즈 -->
+          <article class="washi-menu-card" data-flavor="체다 치즈 타코야끼" data-price="5500">
+            <div class="washi-card-img">
+              <img src="img/image (3).png" alt="치즈 타코야끼">
+            </div>
+            <div class="washi-card-body">
+              <div class="washi-vertical-title">
+                <span class="en">Cheddar Cheese</span>
+                <h2>체다 치즈</h2>
+              </div>
+              <div class="washi-card-info">
+                <p>뜨거운 반죽 위에서 부드럽게 녹아내리는 짭조름한 옐로우 치즈 소스</p>
+                <div class="washi-card-footer">
+                  <strong>5,500원</strong>
+                  <button type="button" class="btn-add-tako" data-img="img/image (3).png" data-name="체다 치즈" data-price="5500">+ 담기</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05. 와사비 -->
+          <article class="washi-menu-card" data-flavor="와사비 크림 타코야끼" data-price="5500">
+            <div class="washi-card-img">
+              <img src="img/image (4).png" alt="와사비 타코야끼">
+            </div>
+            <div class="washi-card-body">
+              <div class="washi-vertical-title">
+                <span class="en">Wasabi Cream</span>
+                <h2>와사비</h2>
+              </div>
+              <div class="washi-card-info">
+                <p>알싸하게 코끝을 스치는 와사비 크림 소스로 느끼함 없이 즐기는 별미</p>
+                <div class="washi-card-footer">
+                  <strong>5,500원</strong>
+                  <button type="button" class="btn-add-tako" data-img="img/image (4).png" data-name="와사비" data-price="5500">+ 담기</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 포춘쿠키 깨뜨리기 & 랜덤 할인 종이 섹션 -->
+    <section class="fortune-cookie-section" id="fortuneSection" aria-labelledby="fortuneHeading">
+      <div class="fortune-inner">
+        <span class="fortune-eyebrow">FORTUNE COUPON EVENT</span>
+        <h2 id="fortuneHeading">포춘쿠키를 깨뜨려 할인 종이를 뽑아보세요</h2>
+        <p class="fortune-sub">쿠키를 클릭하면 사라지고 오늘의 랜덤 할인 쿠폰이 나타납니다.</p>
+
+        <div class="cookie-stage" id="cookieStage">
+          <button type="button" class="cookie-trigger" id="cookieBtn" aria-label="포춘쿠키 깨뜨리기">
+            <img src="img/pp.png" alt="" class="cookie-illustration">
+            <span class="cookie-click-hint" id="cookieHint">CLICK TO CRACK!</span>
+          </button>
+
+          <div class="fortune-paper" id="fortunePaper" aria-live="polite">
+            <span class="paper-tag">LUCKY DISCOUNT</span>
+            <strong class="paper-discount" id="paperDiscount">20% OFF</strong>
+            <p class="paper-msg" id="paperMsg">오늘의 행운! 전 메뉴 20% 즉시 할인</p>
+            <span class="paper-scroll-guide">↓ 아래로 스크롤해 박스에 담기</span>
           </div>
-          <ul class="spec-list">
-            <li><span>라인업</span><strong>총 5가지 시그니처 맛</strong></li>
-            <li><span>골든 타임</span><strong>제조 후 15분 이내</strong></li>
-          </ul>
         </div>
-      </article>
-    </div>
+
+        <button type="button" class="btn-retry-cookie" id="retryCookieBtn">쿠키 다시 뽑기 ↻</button>
+      </div>
+    </section>
+
+    <!-- 4. 스크롤 연동: 박스 잡는 이미지 + 타코야끼 정갈하게 담김 + 영수증 & 배달중 배너 -->
+    <section class="package-scroll-section" id="packageScrollSection" aria-label="타코야끼 박스 패키징 및 영수증 확인">
+      <div class="package-sticky-stage">
+        <div class="package-stage-header">
+          <span class="eyebrow">FRESHLY PACKED</span>
+          <h2>주문한 타코야끼가 박스에 담기고 있어요</h2>
+          <p>메뉴에서 담은 타코야끼만 상자 안에 차례로 담기고, 포장이 끝나면 옆에 영수증과 할인 스티커가 나타납니다.</p>
+        </div>
+
+        <div class="package-visual-arena">
+          <div class="box-holder" id="boxHolder">
+            <img src="img/box.png" alt="손으로 든 크라프트 타코야끼 박스" class="hand-box-img">
+
+            <!-- 선택한 메뉴만 담기는 3x2 박스 -->
+            <div class="packed-takos" id="packedTakos">
+              <img alt="" class="packed-ball ball-1">
+              <img alt="" class="packed-ball ball-2">
+              <img alt="" class="packed-ball ball-3">
+              <img alt="" class="packed-ball ball-4">
+              <img alt="" class="packed-ball ball-5">
+              <img alt="" class="packed-ball ball-6">
+            </div>
+          </div>
+
+          <div class="receipt-card" id="receiptCard">
+            <div class="receipt-body">
+              <div class="receipt-brand">
+                <strong>PIPE TAKO!</strong>
+                <span>ORDER RECEIPT #2026</span>
+              </div>
+              <ul class="receipt-items" id="receiptItems"></ul>
+              <div class="receipt-summary">
+                <div><span>주문 합계</span><span id="receiptSubtotal">0원</span></div>
+                <div class="discount-row"><span>포춘쿠키 할인</span><span id="receiptDiscountAmt">- 0원</span></div>
+                <div class="total-row"><strong>최종 결제금액</strong><strong id="receiptFinalTotal">0원</strong></div>
+              </div>
+              <div class="receipt-barcode">|||| ||| || |||| ||| ||||</div>
+
+              <!-- 추가된 배달중 상태 표시 배너 -->
+              <div class="delivery-status-banner" role="status">
+                <span class="delivery-dot" aria-hidden="true"></span>
+                <span>🛵 주문 접수 완료! 현재 배달중입니다</span>
+              </div>
+            </div>
+
+            <div class="discount-sticker" id="discountSticker">
+              <span class="sticker-sub">FORTUNE</span>
+              <strong id="stickerValue">20% OFF</strong>
+              <span class="sticker-applied">APPLIED!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
         <div class="footer-logo">PIPE <span>TAKO!</span></div>
-        <div class="footer-info">
+        <p class="footer-info">
           웹퍼블리싱 직무수행능력평가 프로젝트 · 5 Flavors Takoyaki Editorial Web<br>
           Copyright © 2026 PIPE TAKO! All Rights Reserved.
-        </div>
+        </p>
       </div>
-      <div class="footer-links">
+      <nav class="footer-links" aria-label="하단 메뉴">
         <a href="index.html">HOME</a>
-        <a href="page2.html">MENU POSTER</a>
-        <a href="page3.html">BRAND &amp; PACKAGE</a>
-      </div>
+        <a href="page2.html">DELIVERY HOME</a>
+        <a href="page3.html">TAKO MENU</a>
+      </nav>
     </div>
   </footer>
 
+  <script>
+    (() => {
+      let selectedItems = [];
+
+      const receiptItemsEl = document.getElementById('receiptItems');
+      const receiptSubtotalEl = document.getElementById('receiptSubtotal');
+      const receiptDiscountAmtEl = document.getElementById('receiptDiscountAmt');
+      const receiptFinalTotalEl = document.getElementById('receiptFinalTotal');
+      const packedBalls = Array.from(document.querySelectorAll('.packed-ball'));
+      const addButtons = Array.from(document.querySelectorAll('.btn-add-tako'));
+
+      const fortunes = [
+        { label: '10% OFF', rate: 0.10, msg: '소소한 행복! 전 메뉴 10% 할인 쿠폰' },
+        { label: '15% OFF', rate: 0.15, msg: '기분 좋은 한입! 15% 할인 당첨' },
+        { label: '20% OFF', rate: 0.20, msg: '오늘의 행운! 전 메뉴 20% 즉시 할인' },
+        { label: '30% OFF', rate: 0.30, msg: '대박 운세! 셰프 추천 30% 스페셜 할인' },
+        { label: '50% OFF', rate: 0.50, msg: '슈퍼 럭키! 오늘 주문 반값 50% 할인' }
+      ];
+      let currentFortune = fortunes[2];
+
+      function formatWon(num) {
+        return Math.round(num).toLocaleString('ko-KR') + '원';
+      }
+
+      function updateReceipt() {
+        receiptItemsEl.innerHTML = selectedItems
+          .map((item) => `<li><span>${item.name}</span><span>${formatWon(item.price)}</span></li>`)
+          .join('');
+
+        const subtotal = selectedItems.reduce((sum, item) => sum + item.price, 0);
+        const discountAmt = Math.round((subtotal * currentFortune.rate) / 100) * 100;
+        const finalTotal = Math.max(0, subtotal - discountAmt);
+
+        receiptSubtotalEl.textContent = formatWon(subtotal);
+        receiptDiscountAmtEl.textContent = `- ${formatWon(discountAmt)}`;
+        receiptFinalTotalEl.textContent = formatWon(finalTotal);
+      }
+
+      addButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (selectedItems.length >= packedBalls.length) return;
+
+          const name = btn.dataset.name;
+          const price = Number(btn.dataset.price);
+          const img = btn.dataset.img;
+
+          selectedItems.push({ name, price, img });
+          packedBalls[selectedItems.length - 1].src = img;
+          updateReceipt();
+          handlePackageScroll();
+
+          const isFull = selectedItems.length === packedBalls.length;
+          if (isFull) {
+            addButtons.forEach((addButton) => {
+              addButton.disabled = true;
+              addButton.textContent = '박스 가득 참';
+              addButton.classList.remove('is-added');
+            });
+            return;
+          }
+
+          const originalText = btn.textContent;
+          btn.textContent = '담김 ✓';
+          btn.classList.add('is-added');
+          setTimeout(() => {
+            if (selectedItems.length < packedBalls.length) {
+              btn.textContent = originalText;
+            }
+            btn.classList.remove('is-added');
+          }, 900);
+        });
+      });
+
+      const cookieStage = document.getElementById('cookieStage');
+      const cookieBtn = document.getElementById('cookieBtn');
+      const retryCookieBtn = document.getElementById('retryCookieBtn');
+      const paperDiscount = document.getElementById('paperDiscount');
+      const paperMsg = document.getElementById('paperMsg');
+      const stickerValue = document.getElementById('stickerValue');
+
+      function crackCookie() {
+        if (cookieStage.classList.contains('is-cracked')) return;
+        currentFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+        paperDiscount.textContent = currentFortune.label;
+        paperMsg.textContent = currentFortune.msg;
+        stickerValue.textContent = currentFortune.label;
+        updateReceipt();
+        cookieStage.classList.add('is-cracked');
+      }
+
+      cookieBtn.addEventListener('click', crackCookie);
+      retryCookieBtn.addEventListener('click', () => {
+        cookieStage.classList.remove('is-cracked');
+      });
+
+      const scrollSection = document.getElementById('packageScrollSection');
+      const boxHolder = document.getElementById('boxHolder');
+      const receiptCard = document.getElementById('receiptCard');
+      const discountSticker = document.getElementById('discountSticker');
+
+      function handlePackageScroll() {
+        const rect = scrollSection.getBoundingClientRect();
+        const scrollableDistance = rect.height - window.innerHeight;
+        if (scrollableDistance <= 0) return;
+
+        const progress = Math.min(Math.max(-rect.top / scrollableDistance, 0), 1);
+
+        boxHolder.classList.toggle('is-visible', progress >= 0.05);
+
+        packedBalls.forEach((ball, index) => {
+          const threshold = 0.18 + index * 0.055;
+          ball.classList.toggle(
+            'is-packed',
+            index < selectedItems.length && progress >= threshold
+          );
+        });
+
+        const hasItems = selectedItems.length > 0;
+        const lastBallThreshold = hasItems
+          ? 0.18 + (selectedItems.length - 1) * 0.055
+          : Infinity;
+        const receiptThreshold = lastBallThreshold + 0.04;
+
+        receiptCard.classList.toggle(
+          'is-risen',
+          hasItems && progress >= receiptThreshold
+        );
+        discountSticker.classList.toggle(
+          'is-stamped',
+          hasItems && progress >= receiptThreshold + 0.1
+        );
+      }
+
+      window.addEventListener('scroll', handlePackageScroll, { passive: true });
+      window.addEventListener('resize', handlePackageScroll);
+      updateReceipt();
+      handlePackageScroll();
+    })();
+  </script>
 </body>
 </html>

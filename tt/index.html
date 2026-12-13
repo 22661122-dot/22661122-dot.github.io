@@ -6,202 +6,357 @@
   <title>PIPE TAKO! — 타코야끼 브랜드 메인</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-  <!-- 상단 네비게이션 (4번 사진 구조) -->
-  <header class="site-header">
+<body class="index-page has-hamburger">
+  <header class="site-header site-header--floating">
     <div class="header-inner">
+      <!-- INDEX HAMBURGER GNB START -->
+      <input type="checkbox" id="navToggle" class="nav-toggle" aria-label="메뉴 열기">
+      <label for="navToggle" class="hamburger" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </label>
       <a href="index.html" class="logo">PIPE <span>TAKO!</span></a>
-      <nav class="gnb">
-        <a href="index.html" class="active">HOME</a>
-        <a href="page2.html">MENU POSTER</a>
-        <a href="page3.html">BRAND &amp; PACKAGE</a>
+      <nav class="gnb side-nav" aria-label="주요 메뉴">
+        <div class="side-nav-heading">
+          <span>MENU</span>
+          <label for="navToggle" class="btn-close" aria-label="메뉴 닫기">×</label>
+        </div>
+        <ul>
+          <li><a href="index.html" class="active" aria-current="page">HOME</a></li>
+          <li><a href="page2.html">MENU POSTER</a></li>
+          <li><a href="page3.html">BRAND &amp; PACKAGE</a></li>
+        </ul>
       </nav>
-      <a href="page2.html" class="header-badge">5 FLAVORS →</a>
+      <label for="navToggle" class="nav-backdrop" aria-label="메뉴 닫기"></label>
+      <!-- INDEX HAMBURGER GNB END -->
     </div>
   </header>
 
-  <!-- 히어로 섹션 (2번 사진 노란 캡슐 패턴 + 중앙 오브제 + 스위스 타이포) -->
-  <section class="hero-poster">
-    <div class="capsule-bg" aria-hidden="true">
-      <div class="capsule"></div><div class="capsule"></div><div class="capsule"></div><div class="capsule"></div><div class="capsule"></div>
-      <div class="capsule"></div><div class="capsule"></div><div class="capsule"></div><div class="capsule"></div><div class="capsule"></div>
-    </div>
-
-    <div class="hero-top-meta">
-      <div>
-        PIPE TAKO™<br>
-        갓 구운 타코야끼<br>
-        Great For<br>
-        Crispy &amp; Soft
-      </div>
-      <div class="center-note">
-        (5가지 시그니처 맛)
-        <span class="center-big-num">5</span>
-      </div>
-      <div class="right-note">
-        patterns<br>
-        200℃ CAST IRON
-      </div>
-    </div>
-
-    <div class="hero-center-stage">
-      <div class="hero-side-symbol">
-        <span>0</span>
-        <span class="hero-line"></span>
-      </div>
-      <img src="img/image.png" alt="시그니처 오리지널 타코야끼" class="hero-tako-img">
-      <div class="hero-side-symbol">
-        <span class="hero-line"></span>
-        <span>5</span>
-      </div>
-    </div>
-
-    <div class="hero-bottom-meta">
-      <div class="hero-sub-row">
-        <span>#겉바속촉_타코야끼</span>
-        <span>2026 PACKAGE</span>
-      </div>
-      <h1 class="hero-main-title">(Great For Takoyaki)</h1>
-    </div>
+  <section class="hero-poster" aria-label="PIPE TAKO 메인 비주얼">
+    <canvas
+      class="hero-tako-rain"
+      id="hero-tako-rain"
+      role="application"
+      aria-label="타코야끼를 마우스로 끌거나 클릭해 보세요. 방향키로도 움직일 수 있습니다."
+      tabindex="0"></canvas>
+    <h1 class="hero-logo">PIPE <span>TAKO!</span></h1>
+    <nav class="hero-actions" aria-label="페이지 선택">
+      <a href="page2.html" class="page-arrow page-arrow--hero" aria-label="메뉴 페이지로 이동">→</a>
+    </nav>
   </section>
 
-  <!-- 2단 프로모션 배너 (4번 사진 배너 구조) -->
-  <section class="dual-banner-section">
-    <a href="page2.html" class="banner-card orange">
-      <div class="banner-text">
-        <h3>5가지 타코야끼 포스터 컬렉션</h3>
-        <p>오리지널부터 파, 매운맛, 치즈, 와사비까지 한눈에 보기</p>
-        <span class="banner-btn">메뉴 포스터 보기</span>
-      </div>
-      <img src="img/image (3).png" alt="치즈 타코야끼" class="banner-thumb">
-    </a>
+  <script>
+    (() => {
+      const canvas = document.getElementById('hero-tako-rain');
+      const context = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!context) return;
 
-    <a href="page3.html" class="banner-card brown">
-      <div class="banner-text">
-        <h3>갓 구운 온기를 지키는 전용 박스</h3>
-        <p>무쇠 타코야끼 팬 조리법과 크라프트 테이크아웃 패키지</p>
-        <span class="banner-btn">브랜드 스토리</span>
-      </div>
-      <img src="img/box.png" alt="타코야끼 전용 박스" class="banner-thumb">
-    </a>
-  </section>
+      const images = [
+        'img/image.png',
+        'img/image (1).png',
+        'img/image (2).png',
+        'img/image (3).png',
+        'img/image (4).png'
+      ].map((source) => {
+        const image = new Image();
+        image.onload = () => {
+          if (reducedMotion.matches) drawFrame();
+        };
+        image.onerror = () => console.error(`Unable to load takoyaki image: ${source}`);
+        image.src = source;
+        return image;
+      });
 
-  <!-- BEST MENU 5종 섹션 (4번 사진 베스트 메뉴 구조) -->
-  <section class="best-menu-section">
-    <div class="section-header">
-      <div>
-        <h2 class="section-title">BEST MENU</h2>
-        <p class="section-desc">주문 즉시 무쇠 팬에서 구워내는 파이프 타코의 5가지 시그니처 라인업</p>
-      </div>
-      <a href="page2.html" class="header-badge">전체 포스터 보기</a>
-    </div>
+      const random = (min, max) => min + Math.random() * (max - min);
+      let width = 0;
+      let height = 0;
+      let spriteSize = 300;
+      let particles = [];
+      let draggedParticle = null;
+      let activePointerId = null;
+      let previousPointer = null;
+      let dragOrigin = null;
+      let dragMoved = false;
+      let previousFrame = 0;
+      let frameId = 0;
 
-    <div class="menu-five-grid">
-      <a href="page2.html" class="menu-item-card">
-        <img src="img/image.png" alt="오리지널 타코야끼">
-        <span class="menu-tag">01 / ORIGINAL</span>
-        <h4>오리지널 타코야끼</h4>
-        <p>특제 타코 소스와 부드러운 마요네즈의 정통 조합</p>
-      </a>
+      function createParticle() {
+        const radius = spriteSize / 2;
+        return {
+          x: random(radius, Math.max(radius, width - radius)),
+          y: random(radius, Math.max(radius, height - radius)),
+          vx: random(-42, 42),
+          vy: random(0, 20),
+          radius,
+          rotation: random(-0.15, 0.15),
+          spin: random(-0.07, 0.07),
+          image: images[Math.floor(Math.random() * images.length)],
+          dragged: false,
+          popping: false,
+          popStarted: 0
+        };
+      }
 
-      <a href="page2.html" class="menu-item-card">
-        <img src="img/image (1).png" alt="파 타코야끼">
-        <span class="menu-tag">02 / GREEN ONION</span>
-        <h4>네기 파 타코야끼</h4>
-        <p>알싸하고 향긋한 쪽파 토핑을 듬뿍 올린 깔끔한 풍미</p>
-      </a>
+      function createFallingParticle() {
+        const particle = createParticle();
+        particle.y = particle.radius;
+        particle.vx = random(-30, 30);
+        particle.vy = reducedMotion.matches ? 0 : random(180, 300);
+        return particle;
+      }
 
-      <a href="page2.html" class="menu-item-card">
-        <img src="img/image (2).png" alt="스파이시 타코야끼">
-        <span class="menu-tag">03 / SPICY</span>
-        <h4>스파이시 타코야끼</h4>
-        <p>화끈한 매운맛 특제 소스로 중독성을 높인 인기 메뉴</p>
-      </a>
+      function drawParticle(particle) {
+        if (!particle.image.complete || !particle.image.naturalWidth) return;
+        const popProgress = particle.popping
+          ? Math.min((performance.now() - particle.popStarted) / 240, 1)
+          : 0;
 
-      <a href="page2.html" class="menu-item-card">
-        <img src="img/image (3).png" alt="치즈 타코야끼">
-        <span class="menu-tag">04 / CHEESE</span>
-        <h4>멜팅 치즈 타코야끼</h4>
-        <p>진한 체다 치즈 소스와 파슬리가 어우러진 고소한 맛</p>
-      </a>
+        context.save();
+        context.globalAlpha = 1 - popProgress;
+        context.translate(particle.x, particle.y);
+        context.rotate(particle.rotation);
+        context.shadowColor = 'rgba(59, 35, 20, 0.2)';
+        context.shadowBlur = 12;
+        context.shadowOffsetY = 5;
+        context.drawImage(
+          particle.image,
+          -spriteSize / 2,
+          -spriteSize / 2,
+          spriteSize,
+          spriteSize
+        );
+        context.restore();
+      }
 
-      <a href="page2.html" class="menu-item-card">
-        <img src="img/image (4).png" alt="와사비 타코야끼">
-        <span class="menu-tag">05 / WASABI</span>
-        <h4>와사비 마요 타코야끼</h4>
-        <p>톡 쏘는 생와사비 크림으로 느끼함 없이 상쾌한 마무리</p>
-      </a>
-    </div>
-  </section>
+      function drawFrame() {
+        context.clearRect(0, 0, width, height);
+        particles.forEach(drawParticle);
+      }
 
-  <!-- 중앙 컬러 분할 섹션 (4번 사진 MILD / DARK 원두 분할 구조) -->
-  <section class="split-feature">
-    <div class="split-left">
-      <span class="split-label">OUTSIDE TEXTURE</span>
-      <h3 class="split-title">CRISPY</h3>
-      <p class="split-copy">200℃ 무쇠 팬에서 빠르게 굴려 겉면은 바삭하고 고소한 황금빛 크러스트를 완성합니다.</p>
-    </div>
+      function drawReducedMotionScene() {
+        particles = createSceneParticles(true);
+        drawFrame();
+      }
 
-    <img src="img/ii.png" alt="무쇠 타코야끼 팬" class="split-center-pan">
+      function createSceneParticles(staticScene = false) {
+        const spacing = spriteSize * 0.75;
+        const columns = Math.max(1, Math.floor(width / spacing));
+        const rows = Math.max(1, Math.floor(height / spacing));
+        const targetCount = Math.round(
+          width * height * 0.5 / (Math.PI * Math.pow(spriteSize * 0.34, 2))
+        );
+        const count = Math.min(columns * rows, Math.max(columns, targetCount));
+        const rowCount = Math.ceil(count / columns);
+        const cellWidth = width / columns;
+        const cellHeight = height / rowCount;
 
-    <div class="split-right">
-      <span class="split-label">INSIDE TEXTURE</span>
-      <h3 class="split-title">CREAMY</h3>
-      <p class="split-copy">한 입 베어 물면 큼직한 문어와 육수 반죽이 촉촉하게 퍼지는 진한 감칠맛.</p>
-    </div>
-  </section>
+        return Array.from({ length: count }, (_, index) => {
+          const particle = createParticle();
+          const row = Math.floor(index / columns);
+          const column = index % columns;
+          const itemsInRow = Math.min(columns, count - row * columns);
+          const rowOffset = (width - itemsInRow * cellWidth) / 2;
 
-  <!-- 하단 패키지 & 아카이브 섹션 (4번 사진 SNS 영역 구조) -->
-  <section class="archive-section">
-    <div class="section-header">
-      <div>
-        <h2 class="section-title">TAKO ARCHIVE</h2>
-        <p class="section-desc">재료부터 패키지까지 직관적으로 담아낸 파이프 타코 디자인 요소</p>
-      </div>
-    </div>
+          particle.x = Math.min(
+            Math.max(rowOffset + (column + 0.5) * cellWidth, particle.radius),
+            width - particle.radius
+          );
+          particle.y = Math.min(
+            Math.max((row + 0.5) * cellHeight, particle.radius),
+            height - particle.radius
+          );
+          if (staticScene) {
+            particle.vx = 0;
+            particle.vy = 0;
+            particle.spin = 0;
+            particle.rotation = 0;
+          } else {
+            particle.vx = random(-180, 180);
+            particle.vy = random(-150, 150);
+            particle.spin = random(-0.25, 0.25);
+          }
+          return particle;
+        });
+      }
 
-    <div class="archive-grid">
-      <div class="archive-card">
-        <span>TOOL #01</span>
-        <img src="img/ii.png" alt="14구 무쇠 팬">
-        <strong>14구 주물 타코야끼 팬</strong>
-      </div>
-      <div class="archive-card">
-        <span>PACKAGE #02</span>
-        <img src="img/box.png" alt="핸드 크라프트 박스">
-        <strong>통기형 핸드 크라프트 박스</strong>
-      </div>
-      <div class="archive-card">
-        <span>SIGNATURE #03</span>
-        <img src="img/image (1).png" alt="파 토핑">
-        <strong>신선한 그린 어니언 토핑</strong>
-      </div>
-      <div class="archive-card">
-        <span>SPECIAL #04</span>
-        <img src="img/image (4).png" alt="와사비 마요">
-        <strong>시그니처 와사비 크림</strong>
-      </div>
-    </div>
-  </section>
+      function resizeCanvas() {
+        const bounds = canvas.getBoundingClientRect();
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.min(bounds.width, 1920);
+        height = Math.min(bounds.height, 1080);
+        spriteSize = Math.min(300, width * 0.42, height * 0.32);
+        canvas.width = Math.round(width * pixelRatio);
+        canvas.height = Math.round(height * pixelRatio);
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-  <!-- 푸터 (4번 사진 다크 푸터 구조) -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <div class="footer-logo">PIPE <span>TAKO!</span></div>
-        <div class="footer-info">
-          웹퍼블리싱 직무수행능력평가 프로젝트 · 5 Flavors Takoyaki Editorial Web<br>
-          Copyright © 2026 PIPE TAKO! All Rights Reserved.
-        </div>
-      </div>
-      <div class="footer-links">
-        <a href="index.html">HOME</a>
-        <a href="page2.html">MENU POSTER</a>
-        <a href="page3.html">BRAND &amp; PACKAGE</a>
-      </div>
-    </div>
-  </footer>
+        draggedParticle = null;
+        activePointerId = null;
+        previousPointer = null;
+        dragOrigin = null;
+        dragMoved = false;
+        canvas.classList.remove('is-dragging');
+        particles = createSceneParticles(reducedMotion.matches);
+        if (reducedMotion.matches) drawFrame();
+      }
 
+      function getPointerPosition(event) {
+        const bounds = canvas.getBoundingClientRect();
+        return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+      }
+
+      canvas.addEventListener('pointerdown', (event) => {
+        const point = getPointerPosition(event);
+        draggedParticle = [...particles].reverse().find(
+          (particle) => Math.hypot(particle.x - point.x, particle.y - point.y) < particle.radius * 1.2
+        );
+        if (!draggedParticle) return;
+
+        event.preventDefault();
+        draggedParticle.dragged = true;
+        activePointerId = event.pointerId;
+        previousPointer = { ...point, time: performance.now() };
+        dragOrigin = { ...point };
+        dragMoved = false;
+        canvas.setPointerCapture(event.pointerId);
+        canvas.classList.add('is-dragging');
+      });
+
+      canvas.addEventListener('pointermove', (event) => {
+        const point = getPointerPosition(event);
+        if (draggedParticle && event.pointerId === activePointerId) {
+          if (Math.hypot(point.x - dragOrigin.x, point.y - dragOrigin.y) > 8) {
+            dragMoved = true;
+          }
+          const now = performance.now();
+          const elapsed = Math.max((now - previousPointer.time) / 1000, 1 / 120);
+          draggedParticle.x = Math.min(Math.max(point.x, draggedParticle.radius), width - draggedParticle.radius);
+          draggedParticle.y = Math.min(Math.max(point.y, draggedParticle.radius), height - draggedParticle.radius);
+          draggedParticle.vx = (point.x - previousPointer.x) / elapsed;
+          draggedParticle.vy = (point.y - previousPointer.y) / elapsed;
+          previousPointer = { ...point, time: now };
+          if (reducedMotion.matches) drawFrame();
+          return;
+        }
+
+        if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+        for (const particle of particles) {
+          const dx = particle.x - point.x;
+          const dy = particle.y - point.y;
+          const distance = Math.hypot(dx, dy);
+          const reach = particle.radius * 2.2;
+          if (distance > 0 && distance < reach) {
+            const force = (1 - distance / reach) * 14;
+            particle.vx += dx / distance * force;
+            particle.vy += dy / distance * force;
+          }
+        }
+      });
+
+      function releaseParticle(event) {
+        if (!draggedParticle || event.pointerId !== activePointerId) return;
+        const particle = draggedParticle;
+        const pointerId = activePointerId;
+        const shouldPop = event.type === 'pointerup' && !dragMoved;
+        particle.dragged = false;
+        draggedParticle = null;
+        activePointerId = null;
+        previousPointer = null;
+        dragOrigin = null;
+        dragMoved = false;
+        canvas.classList.remove('is-dragging');
+        if (shouldPop) {
+          if (reducedMotion.matches) {
+            particles = particles.filter((item) => item !== particle);
+          } else {
+            particle.popping = true;
+            particle.popStarted = performance.now();
+          }
+          particles.push(createFallingParticle());
+        }
+        if (reducedMotion.matches) drawFrame();
+        if (canvas.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId);
+      }
+
+      canvas.addEventListener('pointerup', releaseParticle);
+      canvas.addEventListener('pointercancel', releaseParticle);
+      canvas.addEventListener('keydown', (event) => {
+        const directions = {
+          ArrowUp: [0, -1],
+          ArrowDown: [0, 1],
+          ArrowLeft: [-1, 0],
+          ArrowRight: [1, 0]
+        };
+        const direction = directions[event.key];
+        if (!direction) return;
+        event.preventDefault();
+        if (reducedMotion.matches) {
+          particles.forEach((particle) => {
+            particle.x = Math.min(Math.max(particle.x + direction[0] * 24, particle.radius), width - particle.radius);
+            particle.y = Math.min(Math.max(particle.y + direction[1] * 24, particle.radius), height - particle.radius);
+          });
+          drawFrame();
+          return;
+        }
+        particles.forEach((particle) => {
+          particle.vx += direction[0] * 260;
+          particle.vy += direction[1] * 260;
+        });
+      });
+
+      function animate(time) {
+        if (document.hidden) return;
+        const delta = previousFrame ? Math.min((time - previousFrame) / 1000, 0.04) : 0;
+        previousFrame = time;
+
+        particles.forEach((particle) => {
+          if (particle.dragged || particle.popping) return;
+          particle.vy += 110 * delta;
+          particle.vx *= Math.pow(0.996, delta * 60);
+          particle.vy *= Math.pow(0.996, delta * 60);
+          particle.x += particle.vx * delta;
+          particle.y += particle.vy * delta;
+          particle.rotation += particle.spin * delta;
+
+          if (particle.x < particle.radius) {
+            particle.x = particle.radius;
+            particle.vx = Math.abs(particle.vx) * 0.42;
+          } else if (particle.x > width - particle.radius) {
+            particle.x = width - particle.radius;
+            particle.vx = -Math.abs(particle.vx) * 0.42;
+          }
+
+          if (particle.y < particle.radius) {
+            particle.y = particle.radius;
+            particle.vy = Math.abs(particle.vy) * 0.62;
+          }
+
+          if (particle.y > height - particle.radius) {
+            particle.y = height - particle.radius;
+            particle.vy = -Math.abs(particle.vy) * 0.62;
+          }
+        });
+
+        particles = particles.filter(
+          (particle) => !particle.popping || time - particle.popStarted < 240
+        );
+        drawFrame();
+        frameId = window.requestAnimationFrame(animate);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          window.cancelAnimationFrame(frameId);
+          previousFrame = 0;
+        } else if (reducedMotion.matches) {
+          drawReducedMotionScene();
+        } else {
+          frameId = window.requestAnimationFrame(animate);
+        }
+      });
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      if (!reducedMotion.matches) frameId = window.requestAnimationFrame(animate);
+    })();
+  </script>
 </body>
 </html>
